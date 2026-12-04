@@ -1,0 +1,2320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a14">
+  <title>Obsidian Casino — New Year's Eve 2027</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+    :root {
+      color-scheme: dark;
+      --bg: #090a14;
+      --surface: #151625;
+      --surface-2: #202035;
+      --line: rgba(244, 205, 132, .16);
+      --muted: #a4a6bd;
+      --cream: #fff5e3;
+      --gold: #f4c978;
+      --green: #267c69;
+      --green-light: #82e8be;
+      --red: #ff7188;
+      --rival-accent: #a49bf5;
+      --rival-bright: #78d7df;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        radial-gradient(ellipse at 12% -8%, rgba(231, 53, 141, .18), transparent 34%),
+        radial-gradient(ellipse at 89% -10%, rgba(50, 193, 231, .16), transparent 35%),
+        radial-gradient(ellipse at 52% -30%, rgba(244, 201, 120, .16), transparent 52%),
+        var(--bg);
+      color: var(--cream);
+      font: 14px/1.5 var(--sans);
+    }
+    body.era-now .brand-mark {
+      border-radius: 8px;
+      background: linear-gradient(145deg, rgba(244,201,120,.16), rgba(231,53,141,.08));
+      box-shadow: 0 0 22px rgba(244,201,120,.18), inset 0 0 12px rgba(255,255,255,.04);
+    }
+    body.era-now .table-card,
+    body.era-now .leaderboard,
+    body.era-now .player-panel,
+    body.era-now .feedback-summary,
+    body.era-now .feedback-card {
+      border-color: rgba(244,201,120,.2);
+      background: linear-gradient(145deg, rgba(25,25,43,.96), rgba(14,15,28,.98));
+      box-shadow: 0 14px 36px rgba(0,0,0,.24), inset 0 1px rgba(255,255,255,.035);
+    }
+    body.era-now .table-card:hover {
+      border-color: rgba(244,201,120,.62);
+      box-shadow: 0 15px 38px rgba(231,53,141,.1), 0 0 22px rgba(244,201,120,.08);
+    }
+    body.era-now .time-controls {
+      border-color: rgba(244,201,120,.28);
+      background: linear-gradient(100deg, rgba(36,23,42,.92), rgba(17,25,39,.94), rgba(28,22,42,.92));
+      box-shadow: 0 8px 26px rgba(0,0,0,.2);
+    }
+    body.era-now .button.primary {
+      border-color: #ffd98f;
+      background: linear-gradient(135deg, #ffe2a1, #eab75d);
+      box-shadow: 0 5px 20px rgba(244,201,120,.22);
+    }
+    body.era-now .mascot-portrait {
+      border-color: rgba(244,201,120,.7);
+      background: radial-gradient(circle at 30% 22%, #473143, #171728 68%);
+      box-shadow: 0 0 24px rgba(231,53,141,.2), 0 0 32px rgba(244,201,120,.12);
+    }
+    body.era-now .mascot-art {
+      filter: drop-shadow(0 0 7px rgba(244,201,120,.3));
+    }
+    body.era-now .mascot-copy {
+      border-color: rgba(244,201,120,.48);
+      background: linear-gradient(145deg, #201b31, #121522);
+      box-shadow: 0 10px 32px rgba(0,0,0,.35), 0 0 18px rgba(231,53,141,.1);
+    }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+    .shell { max-width: 1440px; margin: auto; padding: 0 52px; }
+    header {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-mark {
+      width: 34px; height: 34px; border: 1px solid var(--gold);
+      display: grid; place-items: center; color: var(--gold);
+      font: 21px var(--serif); transform: rotate(45deg);
+    }
+    .brand-mark span { transform: rotate(-45deg); }
+    .brand-name { font: 600 20px var(--serif); letter-spacing: .08em; }
+    .brand-sub { color: var(--muted); font-size: 10px; letter-spacing: .17em; text-transform: uppercase; margin-top: -3px; }
+    .header-right { display: flex; align-items: center; gap: 24px; }
+    .event-status { display: flex; align-items: center; gap: 8px; color: #c3cec4; font-size: 12px; }
+    .live-dot { height: 7px; width: 7px; border-radius: 50%; background: #83c48e; box-shadow: 0 0 11px #83c48e; }
+    .button {
+      border: 1px solid var(--line); background: transparent; padding: 10px 16px;
+      border-radius: 4px; cursor: pointer; transition: .18s ease;
+    }
+    .button:hover { border-color: var(--gold); color: var(--gold); }
+    .button.primary { border-color: var(--gold); background: var(--gold); color: #1d211a; font-weight: 700; }
+    .button.primary:hover { background: #e6ca82; }
+    .button.small { padding: 8px 13px; font-size: 12px; }
+
+    main { padding: 48px 0 70px; }
+    .hero {
+      display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 36px;
+      align-items: end; padding: 8px 0 39px;
+    }
+    .eyebrow { color: var(--gold); font-size: 11px; letter-spacing: .19em; text-transform: uppercase; font-weight: 600; }
+    h1 { font: 500 clamp(40px, 5vw, 62px)/1.08 var(--serif); letter-spacing: -.025em; margin: 11px 0 12px; }
+    h1 em { color: var(--gold); font-weight: 500; }
+    .hero p { color: #b2bdb2; max-width: 590px; margin: 0; font-size: 14px; }
+    .hero-stat {
+      border-left: 1px solid var(--line); padding: 6px 0 6px 25px; align-self: center;
+    }
+    .hero-stat strong { display: block; font: 30px var(--serif); color: var(--cream); }
+    .hero-stat span { display: block; color: var(--muted); font-size: 11px; letter-spacing: .07em; text-transform: uppercase; margin-top: 3px; }
+    .notice {
+      display: flex; align-items: center; gap: 11px; border: 1px solid rgba(215,183,107,.22);
+      background: rgba(215,183,107,.055); padding: 11px 15px; color: #c8c0a9;
+      font-size: 12px; margin-bottom: 34px; border-radius: 4px;
+    }
+    .notice b { color: var(--gold); font-weight: 600; }
+    .notice-icon { color: var(--gold); font: 17px var(--serif); }
+    .section-heading {
+      display: flex; justify-content: space-between; align-items: end;
+      margin: 0 0 17px;
+    }
+    h2 { font: 500 25px var(--serif); margin: 0; }
+    .section-kicker { color: var(--muted); font-size: 12px; margin-top: 3px; }
+    .refresh-label { color: var(--muted); font-size: 11px; display: flex; align-items: center; gap: 7px; }
+
+    .tables {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;
+    }
+    .table-card {
+      position: relative; overflow: hidden; min-height: 260px; padding: 19px;
+      border: 1px solid var(--line); border-radius: 6px; background: var(--surface);
+      display: flex; flex-direction: column; transition: border-color .2s, transform .2s;
+    }
+    .table-card:hover { border-color: rgba(215,183,107,.42); transform: translateY(-2px); }
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; }
+    .game-icon {
+      height: 40px; width: 40px; display: grid; place-items: center;
+      border: 1px solid rgba(215,183,107,.23); color: var(--gold);
+      border-radius: 50%; font: 20px var(--serif);
+    }
+    .availability { text-align: right; }
+    .availability strong { display: block; font-size: 12px; font-weight: 600; }
+    .availability span { font-size: 10px; color: var(--muted); }
+    .status-open { color: var(--green-light); }
+    .status-full { color: var(--red); }
+    .table-card h3 { font: 500 22px var(--serif); margin: 17px 0 5px; }
+    .table-card p { color: var(--muted); font-size: 12px; margin: 0; }
+    .table-meta { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 13px; margin-top: auto; color: #c3cabc; font-size: 11px; }
+    .table-meta span:last-child { color: var(--muted); }
+    .card-action { margin-top: 12px; width: 100%; }
+    .card-action:disabled { cursor: not-allowed; opacity: .48; }
+
+    .lower-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(280px, .85fr); gap: 38px; margin-top: 45px; }
+    .leaderboard, .player-panel { border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+    .leaderboard { overflow: hidden; }
+    .board-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+    .board-head h2 { font-size: 22px; }
+    .board-label { color: var(--muted); text-transform: uppercase; letter-spacing: .13em; font-size: 10px; }
+    .rank-row { min-height: 57px; display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 10px; padding: 0 20px; border-bottom: 1px solid rgba(235,222,187,.07); }
+    .rank-row:last-child { border-bottom: 0; }
+    .rank-num { color: var(--muted); font-size: 12px; }
+    .rank-num.top { color: var(--gold); font: 17px var(--serif); }
+    .rank-person { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .avatar {
+      width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+      background: #2d4035; color: #d4dfcb; font-size: 11px; font-weight: 600; flex: 0 0 auto;
+    }
+    .rank-person strong { font-size: 12px; font-weight: 500; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .rank-person small { display: block; color: var(--muted); font-size: 10px; }
+    .chip-amount { color: var(--gold); font-size: 12px; font-weight: 600; white-space: nowrap; }
+    .chip-amount::before { content: "◉"; font-size: 10px; margin-right: 6px; }
+
+    .player-panel { padding: 20px; }
+    .player-panel h2 { font-size: 22px; }
+    .player-panel > p { color: var(--muted); font-size: 12px; margin: 5px 0 17px; }
+    .balance-box { border: 1px solid rgba(215,183,107,.22); background: rgba(215,183,107,.055); padding: 15px; border-radius: 4px; }
+    .balance-box span { display: block; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .balance-box strong { display: block; color: var(--gold); font: 30px var(--serif); margin-top: 3px; }
+    .balance-box strong::after { content: " chips"; color: #b1aa94; font: 12px var(--sans); }
+    .player-actions { display: flex; gap: 9px; margin-top: 14px; }
+    .player-actions .button { flex: 1; text-align: center; }
+    .my-seat { font-size: 11px; color: var(--green-light); margin-top: 14px; min-height: 17px; }
+    .employee-badge {
+      margin-top: 12px; padding: 8px 10px; border: 1px solid rgba(215,183,107,.35);
+      border-radius: 4px; background: rgba(215,183,107,.08); color: var(--gold);
+      font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    }
+
+    .showdown-link { border-color: rgba(164,155,245,.45); color: #c9c4ff; text-decoration: none; }
+    .showdown-link:hover { border-color: var(--rival-accent); color: #fff; background: rgba(164,155,245,.1); }
+    .interview-section { margin-top: 58px; scroll-margin-top: 24px; }
+    .interview-panel {
+      overflow: hidden; border: 1px solid rgba(164,155,245,.3); border-radius: 8px;
+      background: radial-gradient(ellipse at 50% 0, rgba(89,81,161,.18), transparent 55%), #151725;
+      box-shadow: 0 20px 60px rgba(0,0,0,.2);
+    }
+    .interview-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      padding: 17px 22px; border-bottom: 1px solid rgba(164,155,245,.18);
+    }
+    .rival-brand { display: flex; align-items: center; gap: 11px; }
+    .rival-sigil {
+      width: 37px; height: 37px; display: grid; place-items: center; border-radius: 50%;
+      border: 1px solid rgba(120,215,223,.5); color: var(--rival-bright); font: 20px var(--serif);
+    }
+    .rival-name { color: #efedff; font: 600 15px var(--serif); letter-spacing: .09em; }
+    .rival-tagline { color: #aaa7c5; font-size: 9px; letter-spacing: .15em; text-transform: uppercase; }
+    .interview-record { color: #aba9c4; font-size: 11px; text-align: right; }
+    .interview-record strong { display: block; color: var(--rival-bright); font-size: 12px; font-weight: 600; }
+    .interview-content { max-width: 930px; margin: auto; padding: 23px; }
+    .interview-meters { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .interview-meter {
+      padding: 12px 14px; border: 1px solid rgba(164,155,245,.18); border-radius: 5px;
+      background: rgba(9,11,24,.5);
+    }
+    .meter-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .meter-heading span { color: #d6d3ee; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+    .meter-heading strong { color: #fff; font: 600 15px var(--serif); }
+    .meter-track { height: 8px; background: #2a2a3c; border-radius: 8px; overflow: hidden; }
+    .meter-fill { height: 100%; width: 100%; border-radius: inherit; transition: width .45s ease, background .3s ease; }
+    .meter-fill.confidence { background: linear-gradient(90deg, #70d7a4, #a5e9bb); }
+    .meter-fill.confidence.nervous { background: linear-gradient(90deg, #eacb72, #f3a978); }
+    .meter-fill.confidence.panicking { background: linear-gradient(90deg, #d77d6e, #f05e71); }
+    .meter-fill.patience { background: linear-gradient(90deg, #8e87e8, #78d7df); }
+    .interview-meter.hit { animation: meter-hit .5s ease; }
+    @keyframes meter-hit {
+      20%, 60% { transform: translateX(-4px); }
+      40%, 80% { transform: translateX(4px); }
+      100% { box-shadow: 0 0 16px rgba(120,215,223,.5); }
+    }
+    .interview-portraits {
+      display: grid; grid-template-columns: 1fr 50px 1fr; align-items: center; gap: 14px;
+      max-width: 550px; margin: 23px auto 19px; text-align: center;
+    }
+    .interview-person { min-width: 0; }
+    .candidate-token, .interviewer-token {
+      width: 72px; height: 72px; margin: auto auto 8px; display: grid; place-items: center;
+      border-radius: 50%; box-shadow: 0 8px 25px rgba(0,0,0,.25);
+    }
+    .candidate-token {
+      border: 1px solid rgba(215,183,107,.45); background: #28372f; font-size: 38px;
+      transform: perspective(260px) rotateY(-12deg);
+    }
+    .interviewer-token { border: 1px solid rgba(120,215,223,.5); background: #23223b; }
+    .interviewer-token svg { width: 47px; height: 47px; }
+    .interview-person strong { display: block; color: #eeeafc; font: 500 15px var(--serif); }
+    .interview-person small { display: block; color: #aaa7c5; font-size: 10px; }
+    .interview-person .candidate-mood { color: #a9e3b8; letter-spacing: .1em; text-transform: uppercase; }
+    .versus { color: #797694; font: italic 14px var(--serif); }
+    .question-panel {
+      padding: 17px 18px; border: 1px solid rgba(120,215,223,.22); border-radius: 5px;
+      background: rgba(7,11,20,.62);
+    }
+    .question-meta { display: flex; justify-content: space-between; align-items: center; color: #aaa7c5; font-size: 10px; letter-spacing: .11em; text-transform: uppercase; }
+    .question-text { min-height: 54px; margin: 12px 0; color: #f0efff; font: 500 19px/1.45 var(--serif); }
+    .timer-copy { color: var(--rival-bright); font-size: 11px; font-weight: 600; white-space: nowrap; }
+    .timer-copy.urgent { color: #ff9a89; animation: timer-pulse .5s infinite alternate; }
+    @keyframes timer-pulse { to { opacity: .55; } }
+    .timer-track { height: 3px; background: #303044; overflow: hidden; border-radius: 3px; }
+    .timer-fill { width: 100%; height: 100%; background: var(--rival-bright); transition: width .1s linear; }
+    .timer-fill.urgent { background: #ff8c7d; }
+    .answer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 13px; }
+    .answer-choice {
+      min-height: 102px; padding: 12px; border: 1px solid rgba(164,155,245,.25); border-radius: 5px;
+      background: rgba(29,29,48,.85); text-align: left; cursor: pointer; transition: .18s ease;
+    }
+    .answer-choice:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--rival-accent); background: #262641; }
+    .answer-choice:disabled { opacity: .55; cursor: not-allowed; }
+    .answer-choice strong { display: block; margin-bottom: 6px; color: var(--rival-bright); font-size: 9px; letter-spacing: .12em; }
+    .answer-choice[data-kind="safe"] strong { color: #ecd48c; }
+    .answer-choice[data-kind="cringe"] strong { color: #f09a91; }
+    .answer-choice span { display: block; color: #dddced; font-size: 11px; line-height: 1.45; }
+    .interview-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 13px; }
+    .combo-count { color: #a8a6c1; font-size: 10px; }
+    .combo-count strong { color: var(--rival-bright); }
+    .counter-button {
+      border: 1px solid rgba(120,215,223,.3); border-radius: 4px; background: transparent;
+      color: var(--rival-bright); padding: 9px 13px; font-size: 11px; font-weight: 700;
+      letter-spacing: .04em; cursor: pointer; transition: .18s ease;
+    }
+    .counter-button:not(:disabled):hover { background: rgba(120,215,223,.1); border-color: var(--rival-bright); }
+    .counter-button:disabled { opacity: .42; cursor: not-allowed; }
+    .interview-reaction {
+      min-height: 49px; margin-top: 14px; padding: 11px 13px; border-left: 2px solid var(--rival-accent);
+      background: rgba(164,155,245,.07); color: #d9d7ea; font-size: 11px;
+    }
+    .interview-reaction strong { color: var(--rival-bright); }
+    .interview-start, .interview-result { padding: 19px 12px 7px; text-align: center; }
+    .interview-start p, .interview-result p { max-width: 540px; margin: 0 auto 15px; color: #aaa7c5; font-size: 12px; }
+    .rival-button { border-color: var(--rival-accent); background: var(--rival-accent); color: #17172a; font-weight: 700; }
+    .rival-button:hover { border-color: #b7b0ff; background: #b7b0ff; color: #17172a; }
+    .interview-result h3 { margin: 0 0 8px; color: var(--rival-bright); font: 600 31px var(--serif); letter-spacing: .04em; }
+    .interview-result.loss h3 { color: #f09a91; }
+    .interview-result[hidden], .answer-grid[hidden], .interview-start[hidden] { display: none; }
+
+    footer { border-top: 1px solid var(--line); padding: 18px 0 26px; display: flex; justify-content: space-between; color: #7f8a80; font-size: 10px; }
+    footer b { color: #a9b2a7; font-weight: 500; }
+
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 5; padding: 20px;
+      background: rgba(3,8,6,.76); align-items: center; justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: min(100%, 430px); position: relative; border: 1px solid rgba(215,183,107,.28);
+      border-radius: 6px; background: #19231f; padding: 28px;
+      box-shadow: 0 20px 70px rgba(0,0,0,.4);
+    }
+    .modal-close { position: absolute; top: 14px; right: 15px; background: none; border: 0; color: var(--muted); font-size: 21px; cursor: pointer; }
+    .modal h2 { font-size: 28px; padding-right: 20px; }
+    .modal > p { color: var(--muted); font-size: 12px; margin: 7px 0 20px; }
+    .field { margin: 13px 0; }
+    .field label { display: block; color: #cad2c8; font-size: 11px; margin-bottom: 6px; }
+    .field input { width: 100%; border: 1px solid var(--line); background: #121b17; border-radius: 4px; padding: 11px 12px; color: var(--cream); }
+    .field input::placeholder { color: #647168; }
+    .form-error { color: var(--red); font-size: 11px; min-height: 17px; margin: 8px 0 2px; }
+    .modal .button.primary { width: 100%; margin-top: 7px; }
+    .rules-list { padding-left: 18px; color: #c4cdc2; font-size: 13px; }
+    .rules-list li { margin: 10px 0; }
+    .rules-list b { color: var(--gold); font-weight: 600; }
+    .modal-note { border-top: 1px solid var(--line); margin-top: 18px !important; padding-top: 14px; }
+    .toast {
+      position: fixed; z-index: 8; bottom: 24px; left: 50%; transform: translate(-50%, 20px);
+      opacity: 0; pointer-events: none; background: #26372d; border: 1px solid rgba(159,209,168,.32);
+      border-radius: 4px; padding: 11px 17px; color: #d8e6d6; font-size: 12px; transition: .2s;
+    }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+    .mascot {
+      position: fixed; z-index: 4; right: 22px; bottom: 20px; width: min(340px, calc(100vw - 32px));
+      display: flex; align-items: flex-end; justify-content: flex-end; gap: 10px; pointer-events: none;
+    }
+    .mascot-copy {
+      width: 220px; min-height: 65px; padding: 11px 13px; position: relative; align-self: flex-end;
+      border: 1px solid rgba(215,183,107,.3); border-radius: 6px; background: #202c26;
+      box-shadow: 0 8px 26px rgba(0,0,0,.28); opacity: 0; transform: translateY(5px);
+      transition: opacity .25s ease, transform .25s ease;
+    }
+    .mascot-copy::after {
+      content: ""; position: absolute; right: -6px; bottom: 14px; width: 10px; height: 10px;
+      background: #202c26; border-right: 1px solid rgba(215,183,107,.3);
+      border-top: 1px solid rgba(215,183,107,.3); transform: rotate(45deg);
+    }
+    .mascot-copy.visible { opacity: 1; transform: translateY(0); }
+    .mascot-name { color: var(--gold); display: block; font-size: 10px; letter-spacing: .11em; text-transform: uppercase; margin-bottom: 3px; }
+    .mascot-mood {
+      display: inline-block; margin-left: 5px; padding: 1px 5px; border: 1px solid rgba(215,183,107,.28);
+      border-radius: 9px; color: #d7d9be; font: 8px var(--sans); letter-spacing: .08em; vertical-align: 1px;
+    }
+    .mascot-line { color: var(--cream); font: 13px/1.4 var(--serif); }
+    .mascot-portrait {
+      flex: 0 0 58px; width: 58px; height: 58px; display: grid; place-items: center;
+      border: 1px solid rgba(215,183,107,.38); border-radius: 50%; background: #26372d;
+      box-shadow: 0 5px 20px rgba(0,0,0,.3); pointer-events: auto; perspective: 360px;
+      transform-style: preserve-3d; transition: background .35s ease, border-color .35s ease;
+    }
+    .mascot-art {
+      width: 39px; height: 39px; overflow: visible; cursor: help; transform-style: preserve-3d;
+      transition: transform .45s cubic-bezier(.2,.8,.2,1), filter .35s ease;
+    }
+    .mascot-art .owl-face { fill: #d7b76b; }
+    .mascot-art .owl-eye { fill: #19231f; }
+    .mascot-art .owl-pupil { fill: #f2ecd9; }
+    .mascot-art .face-state { display: none; }
+    .mascot-art.face-happy .face-happy,
+    .mascot-art.face-bored .face-bored,
+    .mascot-art.face-missed .face-missed,
+    .mascot-art.face-annoyed .face-annoyed,
+    .mascot-art.face-nervous .face-nervous,
+    .mascot-art.face-panicking .face-panicking,
+    .mascot-art.face-neutral .face-neutral,
+    .mascot-art.face-sad .face-sad,
+    .mascot-art.face-smug .face-smug,
+    .mascot-art.face-scared .face-scared { display: initial; }
+    .mascot-portrait.mood-happy { background: #26372d; }
+    .mascot-portrait.mood-happy .mascot-art { transform: rotateY(0) rotateX(0); }
+    .mascot-portrait.mood-neutral { background: #343a40; border-color: rgba(179,194,205,.5); }
+    .mascot-portrait.mood-neutral .mascot-art { transform: rotateY(-5deg) rotateX(2deg); }
+    .mascot-portrait.mood-sad { background: #39333a; border-color: rgba(179,158,192,.58); }
+    .mascot-portrait.mood-sad .mascot-art { transform: rotateY(-13deg) rotateX(8deg) scale(.96); filter: saturate(.72); }
+    .mascot-portrait.mood-smug { background: #49392e; border-color: rgba(232,190,115,.7); }
+    .mascot-portrait.mood-smug .mascot-art { transform: rotateY(14deg) rotateX(-8deg) scale(1.05); filter: saturate(1.1); }
+    .mascot-portrait.mood-scared { background: #45313a; border-color: rgba(255,140,154,.75); }
+    .mascot-portrait.mood-scared .mascot-art { transform: rotateY(-13deg) rotateX(12deg) scale(1.1); filter: saturate(.9); }
+    .mascot-portrait.mood-confident { background: #26372d; border-color: rgba(159,209,168,.62); }
+    .mascot-portrait.mood-confident .mascot-art { transform: rotateY(0) rotateX(-5deg) scale(1.05); }
+    .mascot-portrait.mood-nervous { background: #41382b; border-color: rgba(234,203,114,.62); }
+    .mascot-portrait.mood-nervous .mascot-art { transform: rotateY(-12deg) rotateX(12deg) scale(.96); filter: saturate(.8); }
+    .mascot-portrait.mood-panicking { background: #44302b; border-color: rgba(240,94,113,.65); }
+    .mascot-portrait.mood-panicking .mascot-art { transform: rotateY(12deg) rotateX(-14deg) scale(1.1); filter: saturate(1.3); }
+    .mascot-portrait.mood-bored { background: #303431; border-color: rgba(165,171,150,.45); }
+    .mascot-portrait.mood-bored .mascot-art { transform: rotateY(-22deg) rotateX(12deg) scale(.94); filter: saturate(.55); }
+    .mascot-portrait.mood-missed { background: #30443b; border-color: rgba(159,209,168,.58); }
+    .mascot-portrait.mood-missed .mascot-art { transform: rotateY(18deg) rotateX(-12deg) scale(1.08); }
+    .mascot-portrait.mood-annoyed { background: #44302b; border-color: rgba(215,125,110,.6); }
+    .mascot-portrait.mood-annoyed .mascot-art { transform: rotateY(-16deg) rotateX(9deg) scale(1.05); filter: sepia(.35) saturate(1.25); }
+    .mascot-portrait.mood-change { animation: mood-pop .58s cubic-bezier(.2,.8,.2,1); }
+    .mascot.is-bored .mascot-art { animation: bored-peek 1.4s ease-in-out infinite alternate; }
+    @keyframes mood-pop {
+      0% { transform: scale(.78) rotateY(-28deg); }
+      55% { transform: scale(1.16) rotateY(14deg); }
+      100% { transform: scale(1) rotateY(0); }
+    }
+    @keyframes bored-peek {
+      from { transform: rotateY(-22deg) rotateX(12deg) scale(.94) translateY(0); }
+      to { transform: rotateY(18deg) rotateX(-8deg) scale(1.04) translateY(-3px); }
+    }
+    .mascot.is-bored .mascot-copy { border-color: rgba(165,171,150,.45); }
+    .mascot.is-missed .mascot-copy { border-color: rgba(159,209,168,.58); }
+    .mascot.is-annoyed .mascot-copy { border-color: rgba(215,125,110,.6); }
+    .runaway { will-change: transform; }
+    .mascot.is-neutral .mascot-copy { border-color: rgba(179,194,205,.5); }
+    .mascot.is-sad .mascot-copy { border-color: rgba(179,158,192,.58); }
+
+    @media (max-width: 1000px) {
+      .shell { padding: 0 30px; }
+      .tables { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lower-grid { grid-template-columns: minmax(0, 1.35fr) minmax(250px, .8fr); gap: 20px; }
+    }
+    @media (max-width: 700px) {
+      .shell { padding: 0 18px; }
+      header { height: 68px; }
+      .header-right { gap: 12px; }
+      .event-status { display: none; }
+      .header-right { gap: 8px; }
+      .showdown-link { padding: 7px 9px; font-size: 10px; }
+      main { padding-top: 30px; }
+      .hero { grid-template-columns: 1fr; gap: 20px; padding-bottom: 26px; }
+      .hero-stat { border-left: 0; border-top: 1px solid var(--line); padding: 13px 0 0; display: flex; align-items: baseline; gap: 10px; }
+      .hero-stat strong { font-size: 25px; }
+      .notice { align-items: flex-start; }
+      .lower-grid { grid-template-columns: 1fr; margin-top: 34px; }
+      .interview-section { margin-top: 40px; }
+      .interview-content { padding: 15px; }
+      .interview-head { padding: 14px; }
+      .answer-grid { grid-template-columns: 1fr; }
+      .answer-choice { min-height: 0; }
+      .interview-portraits { grid-template-columns: 1fr 32px 1fr; gap: 8px; }
+      footer { gap: 12px; flex-direction: column; }
+    }
+    @media (max-width: 430px) {
+      .tables { grid-template-columns: 1fr; }
+      .table-card { min-height: 238px; }
+      .brand-name { font-size: 18px; }
+      .rank-row { padding: 0 13px; grid-template-columns: 32px 1fr auto; }
+      .board-head { padding: 16px 14px; }
+      .mascot { right: 12px; bottom: 12px; }
+      .mascot-copy { width: min(205px, calc(100vw - 112px)); }
+      .interview-meters { gap: 8px; }
+      .interview-meter { padding: 10px; }
+      .meter-heading span { font-size: 8px; letter-spacing: .06em; }
+      .meter-heading strong { font-size: 13px; }
+      .interview-record { font-size: 9px; }
+      .rival-name { font-size: 12px; }
+      .rival-tagline { font-size: 8px; }
+      .question-text { font-size: 17px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      .mascot-portrait.mood-change, .mascot.is-bored .mascot-art { animation: none !important; }
+    }
+
+    .time-controls {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 12px;
+      margin: 0 0 20px; padding: 11px 13px; border: 1px solid var(--line);
+      border-radius: 5px; background: rgba(25,35,31,.65);
+    }
+    .time-label { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .13em; }
+    .time-label strong { color: var(--gold); }
+    .era-buttons { display: flex; gap: 5px; }
+    .era-button { padding: 5px 10px; border: 1px solid var(--line); border-radius: 3px; background: transparent; color: var(--cream); font-size: 11px; cursor: pointer; }
+    .era-button[aria-pressed="true"] { border-color: var(--gold); background: var(--gold); color: #141712; font-weight: 700; }
+    .era-description { color: var(--muted); font-size: 10px; }
+    .era-badge { margin-left: auto; padding: 4px 8px; border-radius: 12px; background: linear-gradient(#fff6b4,#e8a536); color: #513512; font-size: 9px; font-weight: 700; box-shadow: 0 2px 6px rgba(0,0,0,.24); }
+    .visitor-counter { color: #214728; font: bold 11px "Courier New", monospace; }
+    .visitor-counter[hidden], .era-badge[hidden] { display: none; }
+
+    body.era-1999 {
+      --bg: #e4dfc9; --surface: #f9f4de; --surface-2: #e8dfc0;
+      --line: rgba(49,39,23,.4); --muted: #58503c; --cream: #211b12;
+      --gold: #a23821; --green: #37663c; --green-light: #245c32; --red: #a52828;
+      --rival-accent: #644f9d; --rival-bright: #245d82;
+      color-scheme: light; color: var(--cream);
+      background-color: var(--bg);
+      background-image: repeating-linear-gradient(0deg, rgba(97,82,47,.09) 0 1px, transparent 1px 9px), repeating-linear-gradient(90deg, rgba(97,82,47,.07) 0 1px, transparent 1px 9px);
+      font-family: "Comic Sans MS", "Times New Roman", serif;
+    }
+    .era-1999 .brand-sub { animation: retro-blink 1s steps(2, start) infinite; }
+    @keyframes retro-blink { to { visibility: hidden; } }
+    .era-1999 h1, .era-1999 h2, .era-1999 h3, .era-1999 .brand-name,
+    .era-1999 .table-card h3, .era-1999 .question-text { font-family: "Comic Sans MS", "Times New Roman", serif; }
+    .era-1999 .table-card, .era-1999 .leaderboard, .era-1999 .player-panel,
+    .era-1999 .interview-panel, .era-1999 .interview-meter, .era-1999 .question-panel,
+    .era-1999 .answer-choice, .era-1999 .balance-box {
+      border: 2px solid #574c32; border-radius: 0; background: #f9f4de; color: #211b12; box-shadow: none;
+    }
+    .era-1999 .interview-panel { background-image: repeating-linear-gradient(0deg, #f9f4de 0 3px, #eee6ca 3px 6px); }
+    .era-1999 .board-head, .era-1999 .rank-row, .era-1999 .interview-head { border-color: #9c8b62; }
+    .era-1999 .interview-reaction, .era-1999 .interview-start, .era-1999 .interview-result { color: #211b12; background: #eee6ca; border-color: #9c8b62; }
+    .era-1999 .question-text, .era-1999 .interview-person strong, .era-1999 .rival-name { color: #211b12; }
+    .era-1999 .interview-person small, .era-1999 .interview-record, .era-1999 .interview-start p, .era-1999 .interview-result p { color: #58503c; }
+    .era-1999 .meter-heading span, .era-1999 .meter-heading strong, .era-1999 .question-meta,
+    .era-1999 .answer-choice span, .era-1999 .combo-count, .era-1999 .interview-person .candidate-mood,
+    .era-1999 .rival-tagline, .era-1999 .versus, .era-1999 .interview-reaction { color: #413923; }
+    .era-1999 .answer-choice[data-kind="safe"] strong { color: #80600e; }
+    .era-1999 .answer-choice[data-kind="cringe"] strong { color: #99352c; }
+    .era-1999 .event-status, .era-1999 .hero p, .era-1999 .table-meta, .era-1999 footer,
+    .era-1999 footer b, .era-1999 .notice { color: #413923; }
+    .era-1999 .showdown-link { color: #3a4878; }
+    .era-1999 .mascot-mood { color: #413923; }
+    .era-1999 .button, .era-1999 .counter-button, .era-1999 .era-button {
+      border: 2px outset #e8dfc0; border-radius: 2px; background: #eee6ca; color: #211b12; box-shadow: none;
+    }
+    .era-1999 .button.primary, .era-1999 .rival-button, .era-1999 .era-button[aria-pressed="true"] { border: 2px outset #a23821; background: #d7c89a; color: #211b12; }
+    .era-1999 .mascot-copy { border: 2px dotted #574c32; border-radius: 0; background: #fff9db; color: #211b12; }
+    .era-1999 .mascot-copy::after { background: #fff9db; }
+    .era-1999 .mascot-line, .era-1999 .mascot-name { color: #211b12; }
+    .era-1999 .mascot-portrait { border-radius: 0; border: 2px solid #574c32; background: #d7c89a; image-rendering: pixelated; }
+    .era-1999 .mascot-art { image-rendering: pixelated; shape-rendering: crispEdges; filter: contrast(1.25) saturate(.75); }
+    .era-1999 .time-controls { border: 2px ridge #8d7b51; border-radius: 0; background: #f9f4de; }
+    .era-1999 .time-label, .era-1999 .era-description { color: #413923; }
+    .era-1999 .interviewer-token, .era-1999 .candidate-token { border-radius: 0; box-shadow: none; image-rendering: pixelated; }
+
+    body.era-2010 {
+      --bg: #d9e8ef; --surface: #f1f8fb; --surface-2: #dcecf2;
+      --line: rgba(62,107,130,.25); --muted: #557181; --cream: #1c3440;
+      --gold: #e7a92f; --green: #3a9465; --green-light: #267049; --red: #c65a5b;
+      --rival-accent: #6c6bd1; --rival-bright: #2499b6;
+      color-scheme: light; color: var(--cream);
+      background: radial-gradient(ellipse at 50% 0, #fff 0, #dcebf0 48%, #cbdfe8 100%);
+      font-family: "Trebuchet MS", Arial, sans-serif;
+    }
+    .era-2010 h1, .era-2010 h2, .era-2010 h3, .era-2010 .brand-name,
+    .era-2010 .table-card h3, .era-2010 .question-text { font-family: Georgia, "Times New Roman", serif; }
+    .era-2010 .table-card, .era-2010 .leaderboard, .era-2010 .player-panel,
+    .era-2010 .interview-panel, .era-2010 .interview-meter, .era-2010 .question-panel,
+    .era-2010 .answer-choice, .era-2010 .balance-box {
+      border-color: #b7d2df; border-radius: 12px; background: linear-gradient(145deg,#fff,#e4f1f6);
+      box-shadow: 0 7px 18px rgba(42,91,112,.18), inset 0 1px 0 #fff;
+    }
+    .era-2010 .interview-panel { background-image: linear-gradient(145deg,#f8fdff,#d9ebf2); }
+    .era-2010 .rival-name, .era-2010 .interview-person strong, .era-2010 .meter-heading strong,
+    .era-2010 .question-text { color: #1c3440; }
+    .era-2010 .rival-tagline, .era-2010 .interview-record, .era-2010 .interview-person small,
+    .era-2010 .meter-heading span, .era-2010 .question-meta, .era-2010 .answer-choice span,
+    .era-2010 .combo-count, .era-2010 .interview-start p, .era-2010 .interview-result p,
+    .era-2010 .interview-reaction, .era-2010 .interview-person .candidate-mood,
+    .era-2010 .versus { color: #496574; }
+    .era-2010 .answer-choice[data-kind="safe"] strong { color: #8a6413; }
+    .era-2010 .answer-choice[data-kind="cringe"] strong { color: #a94643; }
+    .era-2010 .event-status, .era-2010 .hero p, .era-2010 .table-meta,
+    .era-2010 footer, .era-2010 footer b, .era-2010 .notice { color: #496574; }
+    .era-2010 .showdown-link { color: #4b51a0; }
+    .era-2010 .interview-reaction { background: rgba(36,153,182,.08); }
+    .era-2010 .button, .era-2010 .counter-button, .era-2010 .era-button {
+      border-radius: 16px; border-color: #b6d2de; background: linear-gradient(#fff,#d5e8ef);
+      color: #244858; box-shadow: 0 3px 0 #aecbd7, 0 6px 12px rgba(43,86,103,.18); text-shadow: 0 1px #fff;
+    }
+    .era-2010 .button.primary, .era-2010 .rival-button, .era-2010 .era-button[aria-pressed="true"] {
+      border-color: #d58e20; background: linear-gradient(#ffe69a,#f3ae36); color: #553b0d;
+    }
+    .era-2010 .mascot-portrait { border-color: #b6d2de; background: radial-gradient(circle at 35% 25%,#fff 0,#eafaff 32%,#95c5d5 100%); box-shadow: inset 0 3px 7px #fff, 0 5px 18px rgba(29,84,108,.3); }
+    .era-2010 .mascot-art { filter: drop-shadow(0 2px 3px rgba(255,255,255,.9)) drop-shadow(0 3px 4px rgba(44,89,102,.4)); }
+    .era-2010 .mascot-copy { border-radius: 12px; background: linear-gradient(#fff,#e3f1f5); color: #24414c; box-shadow: 0 6px 18px rgba(31,83,106,.2), inset 0 1px #fff; }
+    .era-2010 .mascot-copy::after { background: #f5fbfd; }
+    .era-2010 .mascot-line { color: #24414c; }
+    .era-2010 .time-controls { border-radius: 13px; background: linear-gradient(#fff,#e3f1f5); box-shadow: 0 5px 15px rgba(42,91,112,.12); }
+    .era-2010 .time-label, .era-2010 .era-description { color: #557181; }
+
+    body.era-2077 {
+      --bg: #050811; --surface: #0c1323; --surface-2: #111d31;
+      --line: rgba(76,238,255,.38); --muted: #91a5bd; --cream: #d8f8ff;
+      --gold: #60f1e7; --green: #0c7259; --green-light: #6effbc; --red: #ff6d86;
+      --rival-accent: #d174ff; --rival-bright: #49f2ff;
+      color-scheme: dark; color: var(--cream);
+      background: radial-gradient(ellipse at 70% -15%, rgba(108,28,188,.25), transparent 42%), #050811;
+      font-family: "Courier New", "Lucida Console", monospace;
+    }
+    .era-2077 h1, .era-2077 h2, .era-2077 h3, .era-2077 .brand-name,
+    .era-2077 .table-card h3, .era-2077 .question-text { font-family: "Courier New", monospace; }
+    .era-2077 .table-card, .era-2077 .leaderboard, .era-2077 .player-panel,
+    .era-2077 .interview-panel, .era-2077 .interview-meter, .era-2077 .question-panel,
+    .era-2077 .answer-choice, .era-2077 .balance-box {
+      border-color: rgba(76,238,255,.42); background: rgba(7,14,30,.88);
+      box-shadow: 0 0 15px rgba(40,214,255,.08), inset 0 0 18px rgba(63,43,161,.08);
+    }
+    .era-2077 .interview-panel { background-image: linear-gradient(135deg,rgba(29,14,58,.92),rgba(4,17,34,.96)); }
+    .era-2077 .button, .era-2077 .counter-button, .era-2077 .era-button {
+      border-color: var(--rival-bright); border-radius: 2px; background: rgba(8,17,35,.9);
+      color: var(--rival-bright); box-shadow: 0 0 10px rgba(73,242,255,.2), inset 0 0 8px rgba(73,242,255,.08);
+    }
+    .era-2077 .button.primary, .era-2077 .rival-button, .era-2077 .era-button[aria-pressed="true"] {
+      border-color: var(--gold); background: rgba(14,48,57,.95); color: #aafffb; box-shadow: 0 0 15px rgba(96,241,231,.35);
+    }
+    .era-2077 .mascot-portrait { position: relative; overflow: hidden; border-color: #54f3ff; background: rgba(9,28,53,.88); box-shadow: 0 0 16px rgba(52,245,255,.48), inset 0 0 12px rgba(124,92,255,.35); }
+    .era-2077 .mascot-portrait::after {
+      content: ""; position: absolute; z-index: 1; inset: 0; pointer-events: none; border-radius: inherit;
+      background: repeating-linear-gradient(0deg, transparent 0 4px, rgba(86,247,255,.2) 4px 5px);
+      mix-blend-mode: screen; animation: hologram-flicker 3.8s steps(2,end) infinite;
+    }
+    .era-2077 .mascot-art { filter: hue-rotate(135deg) saturate(1.7) drop-shadow(0 0 5px #4df7ff); opacity: .9; }
+    .era-2077 .mascot-copy { border-color: #54f3ff; background: rgba(5,14,31,.96); box-shadow: 0 0 16px rgba(52,245,255,.2); }
+    .era-2077 .mascot-line, .era-2077 .mascot-name { color: #c4fbff; }
+    .era-2077 .time-controls { border-color: rgba(76,238,255,.5); background: rgba(5,12,28,.9); box-shadow: 0 0 16px rgba(52,245,255,.14); }
+    .era-2077 .time-label, .era-2077 .era-description { color: #91dfe8; }
+    .era-2077 .interviewer-token { box-shadow: 0 0 15px rgba(209,116,255,.45); }
+    @keyframes hologram-flicker { 50% { opacity: .72; } 52% { opacity: .94; } }
+
+    @media (max-width: 700px) {
+      .time-controls { gap: 8px; }
+      .era-description { flex-basis: 100%; }
+      .era-badge { margin-left: 0; }
+      .feedback-summary { grid-template-columns: 1fr; }
+      .feedback-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .era-1999 .brand-sub, .era-2077 .mascot-portrait::after { animation: none !important; }
+    }
+
+    .feedback-summary {
+      display: grid; grid-template-columns: minmax(170px,.75fr) minmax(0,1.25fr); gap: 18px;
+      align-items: center; margin: 0 0 16px; padding: 17px 19px;
+      border: 1px solid var(--line); border-radius: 6px; background: var(--surface);
+    }
+    .feedback-score-label, .feedback-score-count, .feedback-mood { color: var(--muted); font-size: 11px; }
+    .feedback-score-value { display: block; color: var(--gold); font: 600 30px var(--serif); line-height: 1.15; }
+    .feedback-rating-track { height: 11px; overflow: hidden; border-radius: 10px; background: var(--surface-2); }
+    .feedback-rating-fill { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg,var(--gold),var(--green-light)); transition: width .45s ease; }
+    .feedback-summary-meta { display: flex; justify-content: space-between; gap: 10px; margin-top: 6px; }
+    .feedback-mood strong { color: var(--cream); }
+    .feedback-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+    .feedback-card { min-width: 0; padding: 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+    .feedback-card-head { display: flex; align-items: center; gap: 12px; }
+    .feedback-photo-link { display: block; flex: 0 0 48px; width: 48px; height: 48px; border-radius: 50%; overflow: hidden; border: 1px solid var(--line); background: var(--surface-2); }
+    .feedback-photo { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .feedback-reviewer { min-width: 0; flex: 1; }
+    .feedback-reviewer strong { display: block; color: var(--cream); font-size: 12px; }
+    .feedback-stars { display: flex; gap: 2px; margin-top: 2px; color: var(--gold); font-size: 14px; letter-spacing: .04em; }
+    .feedback-stars .empty { color: var(--muted); opacity: .55; }
+    .feedback-date { color: var(--muted); font-size: 10px; text-align: right; white-space: nowrap; }
+    .feedback-comment { margin: 14px 0 12px; color: var(--cream); font: 14px/1.5 var(--serif); }
+    .feedback-reaction { padding: 9px 11px; border-left: 2px solid var(--gold); background: rgba(215,183,107,.07); color: var(--muted); font-size: 11px; }
+    .feedback-reaction strong { display: block; margin-bottom: 2px; color: var(--gold); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+    .era-1999 .feedback-summary, .era-1999 .feedback-card { border: 2px solid #574c32; border-radius: 0; background: #f9f4de; box-shadow: none; }
+    .era-2010 .feedback-summary, .era-2010 .feedback-card { border-color: #b7d2df; border-radius: 12px; background: linear-gradient(145deg,#fff,#e4f1f6); box-shadow: 0 7px 18px rgba(42,91,112,.18),inset 0 1px 0 #fff; }
+    .era-2077 .feedback-summary, .era-2077 .feedback-card { border-color: rgba(76,238,255,.42); background: rgba(7,14,30,.88); box-shadow: 0 0 15px rgba(40,214,255,.08),inset 0 0 18px rgba(63,43,161,.08); }
+    .feedback-section { margin-top: 44px; }
+    @media (max-width: 700px) {
+      .feedback-summary { grid-template-columns: 1fr; }
+      .feedback-grid { grid-template-columns: 1fr; }
+    }
+    .bouncer-notice { margin: 0 0 18px; padding: 9px 12px; border: 1px solid rgba(120,215,223,.3); border-radius: 4px; color: var(--rival-bright); font-size: 11px; }
+    .bouncer-notice[hidden], .takeover-backdrop[hidden], .bouncer-backdrop[hidden] { display: none; }
+    .takeover-backdrop, .bouncer-backdrop {
+      position: fixed; inset: 0; z-index: 20; display: grid; place-items: center;
+      padding: 20px; overflow-y: auto; background: rgba(3,7,13,.86); backdrop-filter: blur(7px);
+    }
+    .takeover-card, .bouncer-card {
+      width: min(100%, 520px); padding: 25px; border: 1px solid rgba(120,215,223,.42);
+      border-radius: 10px; background: linear-gradient(145deg,#19172b,#0d1824);
+      color: #e7f8ff; box-shadow: 0 18px 70px rgba(0,0,0,.5),0 0 28px rgba(73,242,255,.16);
+    }
+    .takeover-card { animation: rival-arrives .55s cubic-bezier(.2,.8,.2,1) both; }
+    .takeover-brand { display: flex; align-items: center; gap: 14px; }
+    .takeover-sigil { flex: 0 0 56px; width: 56px; height: 56px; border: 1px solid #49f2ff; border-radius: 10px; background: #10152a; color: #49f2ff; font-size: 29px; cursor: pointer; box-shadow: 0 0 16px rgba(73,242,255,.3); }
+    .takeover-sigil:hover { background: #1d2341; box-shadow: 0 0 22px rgba(73,242,255,.55); }
+    .takeover-brand small, .bouncer-eyebrow { color: #80dbe3; font-size: 9px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    .takeover-brand h2, .bouncer-card h2 { margin: 3px 0 0; color: #fff; font: 600 21px var(--serif); }
+    .takeover-fox { float: right; margin: 14px 0 8px 18px; font-size: 72px; filter: drop-shadow(0 0 15px rgba(237,147,100,.42)); }
+    .takeover-tagline { margin: 18px 0 8px; color: #d3caef; font: italic 15px/1.5 var(--serif); }
+    .takeover-byline, .takeover-status { color: #93a6b7; font-size: 11px; }
+    .takeover-status { clear: both; margin-top: 20px; padding-top: 13px; border-top: 1px solid rgba(120,215,223,.2); }
+    .bouncer-backdrop { z-index: 25; }
+    .bouncer-card { width: min(100%, 430px); border-color: rgba(215,183,107,.42); background: linear-gradient(145deg,#202c26,#111a17); text-align: center; }
+    .bouncer-avatar { display: grid; place-items: center; width: 68px; height: 68px; margin: 0 auto 12px; border: 1px solid var(--gold); border-radius: 50%; background: #26372d; font-size: 38px; box-shadow: 0 0 20px rgba(215,183,107,.2); }
+    .bouncer-question { margin: 16px 0; color: var(--cream); font: 16px/1.5 var(--serif); }
+    .bouncer-form { display: flex; gap: 8px; }
+    .bouncer-form input { min-width: 0; flex: 1; border: 1px solid var(--line); border-radius: 4px; background: #0e1713; color: var(--cream); padding: 11px 12px; }
+    .bouncer-form button { border: 1px solid var(--gold); border-radius: 4px; background: var(--gold); color: #171b14; padding: 10px 13px; font-weight: 700; cursor: pointer; }
+    .bouncer-form button:disabled, .bouncer-form input:disabled { opacity: .5; cursor: not-allowed; }
+    .bouncer-message { min-height: 34px; margin: 12px 0 0; color: #e2ca8b; font-size: 11px; }
+    .bouncer-countdown { color: #ff9a89; font-size: 13px; font-weight: 700; }
+    .mascot.is-trapped { z-index: 21; }
+    .mascot.is-trapped .mascot-copy { opacity: 1; transform: translateY(0); border-color: #ff8c9a; background: #211b2a; }
+    .mascot.is-trapped .mascot-copy::after { background: #211b2a; border-color: #ff8c9a; }
+    .mascot.is-trapped .mascot-portrait { position: relative; overflow: hidden; border-color: #ff8c9a; box-shadow: 0 0 18px rgba(255,109,134,.42); }
+    .mascot.is-trapped .mascot-cage {
+      position: absolute; z-index: 2; inset: -2px; display: block; border: 2px solid #c9c9d4; border-radius: inherit;
+      background: repeating-linear-gradient(90deg,transparent 0 8px,rgba(218,222,239,.86) 8px 10px),repeating-linear-gradient(0deg,transparent 0 14px,rgba(218,222,239,.48) 14px 16px);
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,.55);
+    }
+    .mascot-cage { display: none; }
+    body.hostile-attack, body.hostile-showdown, body.hostile-rescuing, body.bouncer-locked { overflow: hidden; }
+    body.hostile-showdown .shell { filter: grayscale(.5) brightness(.65); }
+    body.hostile-showdown .mascot { z-index: 21; }
+    body.hostile-attack .shell > header,
+    body.hostile-rescuing .shell > header { animation: hostile-wobble 5s ease-in-out both; }
+    body.hostile-attack .hero,
+    body.hostile-rescuing .hero { animation: hostile-tilt 5s ease-in-out both; }
+    body.hostile-attack .time-controls,
+    body.hostile-rescuing .time-controls { animation: hostile-spin 5s ease-in-out both; }
+    body.hostile-attack .notice,
+    body.hostile-rescuing .notice { animation: hostile-drop 5s ease-in-out both; }
+    body.hostile-attack #tables,
+    body.hostile-rescuing #tables { animation: hostile-crack 5s ease-in-out both; transform-origin: 50% 30%; }
+    body.hostile-attack .feedback-summary,
+    body.hostile-rescuing .feedback-summary { animation: hostile-flip 5s ease-in-out both; transform-origin: 20% 50%; }
+    body.hostile-rescuing .shell > header,
+    body.hostile-rescuing .hero,
+    body.hostile-rescuing .time-controls,
+    body.hostile-rescuing .notice,
+    body.hostile-rescuing #tables,
+    body.hostile-rescuing .feedback-summary { animation-direction: reverse; }
+    @keyframes hostile-wobble {
+      0% { transform: none; opacity: 1; }
+      12%,38%,64% { transform: translateX(-8px) rotate(-1deg); }
+      25%,51%,77% { transform: translateX(8px) rotate(1deg); }
+      90%,100% { transform: translateY(-22px) rotate(3deg); opacity: .5; }
+    }
+    @keyframes hostile-tilt {
+      0% { transform: none; opacity: 1; }
+      30% { transform: rotate(3deg) translateX(10px); }
+      62% { transform: rotate(-5deg) translateX(-25px); }
+      90%,100% { transform: rotate(-12deg) translate(-45px,18px); opacity: .45; }
+    }
+    @keyframes hostile-spin {
+      0% { transform: none; opacity: 1; }
+      28% { transform: rotate(-4deg) translateY(8px); }
+      62% { transform: rotate(8deg) translateY(-12px); }
+      90%,100% { transform: rotate(18deg) translateX(60px); opacity: .3; }
+    }
+    @keyframes hostile-drop {
+      0% { transform: none; opacity: 1; }
+      35% { transform: rotate(-4deg) translateY(12px); }
+      64% { transform: rotate(7deg) translateY(-15px); }
+      90%,100% { transform: rotate(16deg) translateY(120px); opacity: .25; }
+    }
+    @keyframes hostile-crack {
+      0% { transform: none; opacity: 1; filter: none; }
+      35% { transform: rotate(1deg) scale(1.01); filter: contrast(1.2); }
+      65% { transform: rotate(-2deg) scale(.97); filter: sepia(.3); }
+      90%,100% { transform: rotate(-5deg) scale(.9); opacity: .45; filter: grayscale(.8); }
+    }
+    @keyframes hostile-flip {
+      0% { transform: none; opacity: 1; }
+      35% { transform: rotateY(-12deg) translateX(8px); }
+      65% { transform: rotateY(24deg) translateX(-20px); }
+      90%,100% { transform: rotateY(75deg) translateX(60px); opacity: .25; }
+    }
+    @keyframes rival-arrives {
+      from { opacity: 0; transform: translateY(30px) scale(.94); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body.hostile-attack .shell > header,
+      body.hostile-rescuing .shell > header,
+      body.hostile-attack .hero,
+      body.hostile-rescuing .hero,
+      body.hostile-attack .time-controls,
+      body.hostile-rescuing .time-controls,
+      body.hostile-attack .notice,
+      body.hostile-rescuing .notice,
+      body.hostile-attack #tables,
+      body.hostile-rescuing #tables,
+      body.hostile-attack .feedback-summary,
+      body.hostile-rescuing .feedback-summary { animation-duration: .01ms; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" id="appShell">
+    <header>
+      <a class="brand" href="#" aria-label="Obsidian Casino home" style="text-decoration:none;color:inherit">
+        <div class="brand-mark" aria-hidden="true"><span>O</span></div>
+        <div><div class="brand-name">OBSIDIAN</div><div class="brand-sub">Casino · NYE 2027</div></div>
+      </a>
+      <div class="header-right">
+        <div class="event-status"><span class="live-dot"></span> Tables are live</div>
+        <a class="button small showdown-link" href="#interview">Rival interview</a>
+        <button class="button small" id="headerSignIn">Sign up</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="bouncer-notice" id="bouncerNotice" hidden>SECURITY ON DUTY · Chip is keeping an eye on Crown &amp; Circuit.</div>
+      <section class="hero">
+        <div>
+          <div class="eyebrow">New Year's Eve · 2027</div>
+          <h1>Midnight is close.<br><em>Chips are ready.</em></h1>
+          <p>Welcome to Obsidian Casino's countdown club night. Grab your complimentary chips, find a table, and ring in 2027 with campus bragging rights.</p>
+        </div>
+        <div class="hero-stat"><strong id="playerCount">128</strong><span>players at the party</span></div>
+      </section>
+
+      <div class="time-controls">
+        <span class="time-label">TIME MACHINE · <strong id="eraName">NOW</strong></span>
+        <div class="era-buttons" role="group" aria-label="Choose a site era">
+          <button class="era-button" type="button" data-era="1999" aria-pressed="false">1999</button>
+          <button class="era-button" type="button" data-era="2010" aria-pressed="false">2010</button>
+          <button class="era-button" type="button" data-era="2077" aria-pressed="false">2077</button>
+          <button class="era-button" type="button" data-era="now" aria-pressed="true">Now</button>
+        </div>
+        <span class="era-description" id="eraDescription">Midnight lights, champagne gold, and the 2027 countdown.</span>
+        <span class="visitor-counter" id="visitorCounter" hidden>You are visitor #000042</span>
+        <span class="era-badge" id="web20Badge" hidden>WEB 2.0 VERIFIED</span>
+      </div>
+
+      <div class="notice"><span class="notice-icon" aria-hidden="true">✦</span><span><b>Just for fun.</b> This is a play-money event. Chips have no cash value and cannot be purchased, redeemed, or exchanged.</span></div>
+
+      <section aria-labelledby="tablesTitle">
+        <div class="section-heading">
+          <div><h2 id="tablesTitle">Find your table</h2><div class="section-kicker">Pick a game. The dealer's waiting.</div></div>
+          <div class="refresh-label"><span class="live-dot"></span> Availability updates live</div>
+        </div>
+        <div class="tables" id="tables"></div>
+      </section>
+
+      <section class="lower-grid">
+        <div>
+          <div class="section-heading">
+            <div><h2>Chip leaders</h2><div class="section-kicker">The night's top players</div></div>
+            <span class="board-label">All tables</span>
+          </div>
+          <div class="leaderboard" id="leaderboard" aria-live="polite"></div>
+        </div>
+        <aside class="player-panel" aria-labelledby="playerTitle">
+          <h2 id="playerTitle">Your night, your game.</h2>
+          <p id="playerMessage">Sign up to get your first stack of chips and join a table.</p>
+          <div class="balance-box"><span>Your chip stack</span><strong id="chipBalance">—</strong></div>
+          <div class="player-actions">
+            <button class="button primary small" id="playerAction">Get started</button>
+            <button class="button small" id="rulesButton">How to play</button>
+          </div>
+          <div class="my-seat" id="mySeat" aria-live="polite"></div>
+          <div class="employee-badge" id="employeeBadge" hidden>★ Employee of the Month</div>
+        </aside>
+      </section>
+
+      <section class="feedback-section" aria-labelledby="feedbackTitle">
+        <div class="section-heading">
+          <div>
+            <h2 id="feedbackTitle">The feedback ledger</h2>
+            <div class="section-kicker">Five notes from players around the house.</div>
+          </div>
+          <span class="board-label">Decoded · newest first</span>
+        </div>
+        <div class="feedback-summary">
+          <div>
+            <span class="feedback-score-label">Average rating</span>
+            <strong class="feedback-score-value" id="feedbackAverage">—</strong>
+            <span class="feedback-score-count" id="feedbackCount">0 reviews</span>
+          </div>
+          <div>
+            <div class="feedback-rating-track" id="feedbackRatingTrack" role="progressbar" aria-label="Average feedback rating" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+              <div class="feedback-rating-fill" id="feedbackRatingFill"></div>
+            </div>
+            <div class="feedback-summary-meta">
+              <span class="feedback-mood" id="feedbackMoodSummary">Chip's mood: —</span>
+              <span class="feedback-score-count">out of 5 stars</span>
+            </div>
+          </div>
+        </div>
+        <div class="feedback-grid" id="feedbackCards" aria-live="polite"></div>
+      </section>
+
+      <section class="interview-section" id="interview" aria-labelledby="interviewTitle">
+        <div class="section-heading">
+          <div><h2 id="interviewTitle">The interview showdown</h2><div class="section-kicker">Chip takes a seat across the table from a rival.</div></div>
+          <span class="board-label">Words only · Chips only</span>
+        </div>
+        <div class="interview-panel">
+          <div class="interview-head">
+            <div class="rival-brand">
+              <span class="rival-sigil" aria-hidden="true">⌘</span>
+              <div><div class="rival-name">CROWN &amp; CIRCUIT</div><div class="rival-tagline">A rival platform · now hiring</div></div>
+            </div>
+            <div class="interview-record">Interview record<strong id="interviewRecord">0 wins · 0 losses</strong></div>
+          </div>
+          <div class="interview-content">
+            <div class="interview-meters" aria-label="Interview meters">
+              <div class="interview-meter" id="confidenceMeter">
+                <div class="meter-heading"><span>Candidate · Confidence</span><strong id="confidenceValue">100%</strong></div>
+                <div class="meter-track"><div class="meter-fill confidence" id="confidenceFill"></div></div>
+              </div>
+              <div class="interview-meter" id="patienceMeter">
+                <div class="meter-heading"><span>Interviewer · Patience</span><strong id="patienceValue">100%</strong></div>
+                <div class="meter-track"><div class="meter-fill patience" id="patienceFill"></div></div>
+              </div>
+            </div>
+            <div class="interview-portraits">
+              <div class="interview-person">
+                <div class="candidate-token" aria-hidden="true">🦉</div>
+                <strong>Chip</strong><small>Candidate · <span class="candidate-mood" id="candidateMoodLabel">CONFIDENT</span></small>
+              </div>
+              <div class="versus" aria-hidden="true">vs</div>
+              <div class="interview-person">
+                <div class="interviewer-token">
+                  <svg viewBox="0 0 48 48" role="img" aria-label="Moxie the Fox, interviewer">
+                    <path fill="#ed9364" d="M5 19 8 4l12 9a17 17 0 0 1 8 0l12-9 3 15a19 19 0 1 1-38 0Z"/>
+                    <path fill="#f3c4a0" d="M12 24q5-8 12 0 7-8 12 0v7q-12 13-24 0z"/>
+                    <path fill="#29243d" d="m13 24 7 1-2 3-6-1zm22 0-7 1 2 3 6-1z"/>
+                    <circle fill="#78d7df" cx="19" cy="26" r="1.5"/><circle fill="#78d7df" cx="29" cy="26" r="1.5"/>
+                    <path fill="none" stroke="#8b4e56" stroke-linecap="round" stroke-width="2" d="M20 35q4-3 8 0"/>
+                    <path fill="#78d7df" d="m24 37-3 8h6z"/>
+                  </svg>
+                </div>
+                <strong>Moxie</strong><small>Interviewer · Crown &amp; Circuit</small>
+              </div>
+            </div>
+            <div class="question-panel">
+              <div class="question-meta"><span id="roundLabel">Interview desk is ready</span><span class="timer-copy" id="timerCopy">10s to answer</span></div>
+              <p class="question-text" id="questionText">“I hear Obsidian Casino is hiring its own mascot. Let's see how Chip handles the questions.”</p>
+              <div class="timer-track"><div class="timer-fill" id="timerFill"></div></div>
+            </div>
+            <div class="answer-grid" id="answerGrid" hidden></div>
+            <div class="interview-controls">
+              <span class="combo-count" id="comboCount">Witty streak: <strong>0 / 3</strong></span>
+              <button class="counter-button" id="counterQuestion" type="button" disabled>Counter-Question · unlock after 2 witty replies</button>
+            </div>
+            <div class="interview-reaction" id="interviewReaction" aria-live="polite">Moxie is warming up a question. Your confidence is intact.</div>
+            <div class="interview-start" id="interviewStart">
+              <p>Pick a reply before the 10-second timer runs out. Witty answers wear down Moxie's patience; safe answers chip away slowly. Cringe answers and silence shake Chip's confidence.</p>
+              <button class="button rival-button" id="startInterview" type="button">Walk into the interview</button>
+            </div>
+            <div class="interview-result" id="interviewResult" hidden role="group" aria-labelledby="resultTitle">
+              <h3 id="resultTitle"></h3>
+              <p id="resultCopy"></p>
+              <button class="button rival-button" id="rematch" type="button">Rematch</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer><span><b>OBSIDIAN CASINO</b> · New Year's Eve 2027</span><span>Play responsibly. Chips only. No real money.</span></footer>
+  </div>
+
+  <div class="modal-backdrop" id="signupModal" role="dialog" aria-modal="true" aria-labelledby="signupTitle">
+    <div class="modal">
+      <button class="modal-close" data-close aria-label="Close">×</button>
+      <div class="eyebrow">Your seat at the table</div>
+      <h2 id="signupTitle">Join the night.</h2>
+      <p>Sign up and start with 1,000 complimentary chips. No cash, no buy-in, just good games.</p>
+      <form id="signupForm" novalidate>
+        <div class="field"><label for="playerName">Your name</label><input id="playerName" name="name" maxlength="40" autocomplete="name" placeholder="How should we call you?" required></div>
+        <div class="field"><label for="playerEmail">College email</label><input id="playerEmail" name="email" type="email" autocomplete="email" placeholder="you@college.edu" required></div>
+        <div class="form-error" id="formError" role="alert"></div>
+        <button class="button primary runaway" id="claimChips" type="submit">Get my 1,000 chips</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="rulesModal" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+    <div class="modal">
+      <button class="modal-close" data-close aria-label="Close">×</button>
+      <div class="eyebrow">The house rules</div>
+      <h2 id="rulesTitle">Easy to play. Easy to enjoy.</h2>
+      <ul class="rules-list">
+        <li><b>Blackjack</b> — Get closer to 21 than the dealer without going over. Number cards count face value; face cards count 10; aces count 1 or 11.</li>
+        <li><b>Texas Hold'em</b> — Make the best five-card hand using your two private cards and five shared cards. A friendly table; ask the dealer about the hand rankings.</li>
+        <li><b>Roulette</b> — Call a number, color, or even/odd, then see where the wheel lands. One spin per round.</li>
+        <li><b>Craps</b> — Roll two dice. On the first roll, 7 or 11 wins; 2, 3, or 12 loses. Any other total becomes your point to roll again.</li>
+      </ul>
+      <p class="modal-note">Every player starts with 1,000 free chips. Chips are for the event only: they have no monetary value and are never bought or redeemed.</p>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="takeover-backdrop" id="takeoverOverlay" hidden>
+    <section class="takeover-card" role="dialog" aria-modal="true" aria-labelledby="takeoverTitle">
+      <div class="takeover-brand">
+        <button class="takeover-sigil" id="takeoverSigil" type="button" aria-label="Crown and Circuit logo">⌘</button>
+        <div><small>CROWN &amp; CIRCUIT · SYSTEM UPDATE</small><h2 id="takeoverTitle">Don't worry, we fixed it.</h2></div>
+      </div>
+      <div class="takeover-fox" role="img" aria-label="Moxie the Fox">🦊</div>
+      <p class="takeover-tagline">“An owl guarding chips? Adorable. We upgraded this place to fox standards.”</p>
+      <p class="takeover-byline">Moxie the Fox · Chief Upgrade Officer</p>
+      <p class="takeover-status" id="takeoverStatus">Obsidian Casino is now running on Crown &amp; Circuit. Maybe.</p>
+    </section>
+  </div>
+  <div class="bouncer-backdrop" id="bouncerGate" hidden>
+    <section class="bouncer-card" role="dialog" aria-modal="true" aria-labelledby="bouncerTitle">
+      <div class="bouncer-avatar" aria-hidden="true">🦉</div>
+      <span class="bouncer-eyebrow">Chip · Door Security</span>
+      <h2 id="bouncerTitle">Quick house check.</h2>
+      <p class="bouncer-question">Which casino table asks you to pick a number and trust the spin?</p>
+      <form class="bouncer-form" id="bouncerForm" novalidate>
+        <input id="bouncerAnswer" name="answer" aria-label="Answer the house question" autocomplete="off" placeholder="Name the table">
+        <button type="submit">Let me in</button>
+      </form>
+      <p class="bouncer-message" id="bouncerMessage" role="status" aria-live="polite"></p>
+      <p class="bouncer-countdown" id="bouncerCountdown" hidden>Door locked for <span id="bouncerSeconds">15</span>s</p>
+    </section>
+  </div>
+  <aside class="mascot" id="mascot" aria-label="Chip the House Owl">
+    <div class="mascot-copy visible" id="mascotBubble" role="status" aria-live="polite">
+      <strong class="mascot-name">Chip · House Owl <span class="mascot-mood" id="mascotMood">HAPPY</span></strong>
+      <span class="mascot-line" id="mascotLine">Welcome to Obsidian Casino. I have my eye on the chips.</span>
+    </div>
+    <div class="mascot-portrait mood-happy" id="mascotPortrait">
+      <svg class="mascot-art face-happy" id="mascotArt" viewBox="0 0 48 48" role="img" aria-label="Chip the House Owl, happy">
+        <path class="owl-face" d="M7 19 5 7l12 6a17 17 0 0 1 14 0l12-6-2 12a18 18 0 1 1-34 0Z"/>
+        <g class="face-state face-happy">
+          <circle class="owl-eye" cx="18" cy="24" r="7"/><circle class="owl-eye" cx="30" cy="24" r="7"/>
+          <circle class="owl-pupil" cx="20" cy="24" r="2"/><circle class="owl-pupil" cx="32" cy="24" r="2"/>
+          <path fill="#d77d6e" d="m24 28-3 5h6z"/>
+          <path fill="none" stroke="#19231f" stroke-linecap="round" stroke-width="2" d="M17 37q7 7 14 0"/>
+        </g>
+        <g class="face-state face-bored">
+          <ellipse class="owl-eye" cx="18" cy="25" rx="7" ry="5"/><ellipse class="owl-eye" cx="30" cy="25" rx="7" ry="5"/>
+          <path fill="#d7b76b" d="M11 20q7-5 14 0v5q-7-4-14 0zM23 20q7-5 14 0v5q-7-4-14 0z"/>
+          <circle class="owl-pupil" cx="19" cy="26" r="1.5"/><circle class="owl-pupil" cx="31" cy="26" r="1.5"/>
+          <path fill="#d77d6e" d="m24 29-3 4h6z"/>
+          <path fill="none" stroke="#19231f" stroke-linecap="round" stroke-width="2" d="M20 39h8"/>
+        </g>
+        <g class="face-state face-missed">
+          <circle class="owl-eye" cx="18" cy="23" r="8"/><circle class="owl-eye" cx="30" cy="23" r="8"/>
+          <circle class="owl-pupil" cx="19" cy="23" r="3"/><circle class="owl-pupil" cx="31" cy="23" r="3"/>
+          <path fill="#d77d6e" d="m24 29-4 5h8z"/>
+          <ellipse fill="#19231f" cx="24" cy="39" rx="3" ry="4"/>
+        </g>
+        <g class="face-state face-annoyed">
+          <circle class="owl-eye" cx="18" cy="25" r="7"/><circle class="owl-eye" cx="30" cy="25" r="7"/>
+          <path fill="#19231f" d="m10 17 15 4-1 3-15-2zM38 17l-15 4 1 3 15-2z"/>
+          <circle class="owl-pupil" cx="20" cy="26" r="2"/><circle class="owl-pupil" cx="28" cy="26" r="2"/>
+          <path fill="#d77d6e" d="m24 29-3 5h6z"/>
+          <path fill="none" stroke="#19231f" stroke-linecap="round" stroke-width="2" d="M19 39q5-4 10 0"/>
+        </g>
+        <g class="face-state face-nervous">
+          <circle class="owl-eye" cx="18" cy="24" r="7"/><circle class="owl-eye" cx="30" cy="24" r="7"/>
+          <circle class="owl-pupil" cx="21" cy="25" r="2"/><circle class="owl-pupil" cx="33" cy="25" r="2"/>
+          <path fill="#d77d6e" d="m24 28-3 5h6z"/>
+          <path fill="none" stroke="#19231f" stroke-linecap="round" stroke-width="2" d="M19 39q5-4 10 0"/>
+          <circle fill="#d77d6e" cx="12" cy="32" r="1.5"/><circle fill="#d77d6e" cx="36" cy="32" r="1.5"/>
+        </g>
+        <g class="face-state face-panicking">
+          <circle class="owl-eye" cx="18" cy="23" r="8"/><circle class="owl-eye" cx="30" cy="23" r="8"/>
+          <circle class="owl-pupil" cx="19" cy="23" r="3"/><circle class="owl-pupil" cx="31" cy="23" r="3"/>
+          <path fill="#d77d6e" d="m24 29-4 5h8z"/>
+          <ellipse fill="#19231f" cx="24" cy="39" rx="3" ry="4"/>
+          <path fill="none" stroke="#19231f" stroke-linecap="round" stroke-width="2" d="m12 16 6-2m18 2-6-2"/>
+        </g>
+        <g class="face-state face-neutral">
+          <circle class="owl-eye" cx="18" cy="24" r="7"/><circle class="owl-eye" cx="30" cy="24" r="7"/>
+          <circle class="owl-pupil" cx="20" cy="25" r="2"/><circle class="owl-pupil" cx="32" cy="25" r="2"/>
+          <path fill="#d77d6e" d="m24 28-3 5h6z"/>
+          <path fill="none" stroke="#19231f" stroke-linecap="round" stroke-width="2" d="M19 38h10"/>
+        </g>
+        <g class="face-state face-sad">
+          <circle class="owl-eye" cx="18" cy="24" r="7"/><circle class="owl-eye" cx="30" cy="24" r="7"/>
+          <circle class="owl-pupil" cx="18" cy="26" r="2"/><circle class="owl-pupil" cx="30" cy="26" r="2"/>
+          <path fill="#d77d6e" d="m24 28-3 5h6z"/>
+          <path fill="none" stroke="#19231f" stroke-linecap="round" stroke-width="2" d="M18 40q6-7 12 0"/>
+          <path fill="#78d7df" d="M10 28q-2 4 0 6 3-2 0-6m28 0q-2 4 0 6 3-2 0-6z"/>
+        </g>
+        <g class="face-state face-smug">
+          <ellipse class="owl-eye" cx="18" cy="25" rx="7" ry="5"/><ellipse class="owl-eye" cx="30" cy="25" rx="7" ry="5"/>
+          <path fill="#d7b76b" d="M11 21q7-4 14 0v4q-7-3-14 1zM23 20q7-5 14 0v5q-7-4-14 0z"/>
+          <circle class="owl-pupil" cx="20" cy="26" r="1.5"/><circle class="owl-pupil" cx="32" cy="26" r="1.5"/>
+          <path fill="#d77d6e" d="m24 29-3 4h6z"/>
+          <path fill="none" stroke="#19231f" stroke-linecap="round" stroke-width="2.4" d="M19 38q6 3 12-2"/>
+        </g>
+        <g class="face-state face-scared">
+          <circle class="owl-eye" cx="18" cy="23" r="8"/><circle class="owl-eye" cx="30" cy="23" r="8"/>
+          <circle class="owl-pupil" cx="20" cy="24" r="2"/><circle class="owl-pupil" cx="32" cy="24" r="2"/>
+          <path fill="none" stroke="#19231f" stroke-linecap="round" stroke-width="2" d="m11 14 7 3m19-3-7 3"/>
+          <path fill="#d77d6e" d="m24 29-3 5h6z"/>
+          <ellipse fill="#19231f" cx="24" cy="39" rx="3" ry="4"/>
+        </g>
+      </svg>
+      <span class="mascot-cage" aria-hidden="true"></span>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      "use strict";
+      var STORAGE_KEY = "velvet-casino-night-v1";
+      var ERA_STORAGE_KEY = "velvet-casino-era-v1";
+      var HOSTILE_STORAGE_KEY = "velvet-casino-takeover-rescued-v1";
+      var BOUNCER_SESSION_KEY = "velvet-casino-bouncer-passed-v1";
+      var initialState = {
+        tables: [
+          { id: "blackjack", name: "Blackjack", icon: "♠", description: "Beat the dealer. Get close to 21.", players: 3, capacity: 6, minimum: 25 },
+          { id: "poker", name: "Texas Hold'em", icon: "♣", description: "Read the room. Play your hand.", players: 5, capacity: 8, minimum: 50 },
+          { id: "roulette", name: "Roulette", icon: "◉", description: "Pick your number. Trust the spin.", players: 4, capacity: 6, minimum: 10 },
+          { id: "craps", name: "Craps", icon: "⚄", description: "Two dice. One table. Big energy.", players: 2, capacity: 6, minimum: 10 }
+        ],
+        leaderboard: [
+          { name: "Aarav Mehta", chips: 2840, email: "aarav@example.edu" },
+          { name: "Maya Chen", chips: 2310, email: "maya@example.edu" },
+          { name: "Ishaan Kapoor", chips: 1965, email: "ishaan@example.edu" },
+          { name: "Zoe Williams", chips: 1740, email: "zoe@example.edu" },
+          { name: "Kabir Shah", chips: 1525, email: "kabir@example.edu" }
+        ],
+        player: null,
+        joinedTable: null,
+        interviewRecord: { wins: 0, losses: 0, hired: false }
+      };
+      var state = loadState();
+      var games = state.tables;
+
+      function loadState() {
+        try {
+          var saved = localStorage.getItem(STORAGE_KEY);
+          if (!saved) return JSON.parse(JSON.stringify(initialState));
+          var parsed = JSON.parse(saved);
+          if (!parsed || !Array.isArray(parsed.tables) || !Array.isArray(parsed.leaderboard)) throw new Error("Invalid saved game state");
+          if (!parsed.interviewRecord || typeof parsed.interviewRecord.wins !== "number" || typeof parsed.interviewRecord.losses !== "number") {
+            parsed.interviewRecord = { wins: 0, losses: 0, hired: false };
+          }
+          return parsed;
+        } catch (error) {
+          console.error("Could not load casino night state:", error);
+          return JSON.parse(JSON.stringify(initialState));
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (error) {
+          console.error("Could not save casino night state:", error);
+          showToast("Your browser couldn't save this update. Please check storage settings.");
+        }
+      }
+
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, function (char) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char];
+        });
+      }
+
+      function initials(name) {
+        return name.trim().split(/\s+/).slice(0, 2).map(function (part) { return part.charAt(0).toUpperCase(); }).join("");
+      }
+
+      function renderTables() {
+        var container = document.getElementById("tables");
+        container.innerHTML = games.map(function (game) {
+          var full = game.players >= game.capacity;
+          var isHere = state.joinedTable === game.id;
+          var blockedByOtherSeat = state.joinedTable && !isHere;
+          var actionText = isHere ? "Leave table" : full ? "Table full" : blockedByOtherSeat ? "Already seated" : "Take a seat";
+          return '<article class="table-card">' +
+            '<div class="card-top"><div class="game-icon" aria-hidden="true">' + game.icon + '</div>' +
+            '<div class="availability"><strong class="' + (full ? "status-full" : "status-open") + '">' + (full ? "Table full" : "Seats open") + '</strong>' +
+            '<span>' + game.players + ' / ' + game.capacity + ' seated</span></div></div>' +
+            '<h3>' + escapeHtml(game.name) + '</h3><p>' + escapeHtml(game.description) + '</p>' +
+            '<div class="table-meta"><span>Min. ' + game.minimum + ' chips</span><span>' + game.capacity + ' seats</span></div>' +
+            '<button class="button small card-action ' + (isHere ? "primary" : "") + '" data-table="' + game.id + '"' +
+            ((full && !isHere) || blockedByOtherSeat ? " disabled" : "") + '>' + actionText + '</button></article>';
+        }).join("");
+        container.querySelectorAll("[data-table]").forEach(function (button) {
+          button.addEventListener("click", function () { toggleSeat(button.getAttribute("data-table")); });
+        });
+      }
+
+      function renderLeaderboard() {
+        var people = state.leaderboard.slice().sort(function (a, b) { return b.chips - a.chips; }).slice(0, 5);
+        document.getElementById("leaderboard").innerHTML =
+          '<div class="board-head"><span class="board-label">Rank · Player</span><span class="board-label">Chip stack</span></div>' +
+          people.map(function (person, index) {
+            var mine = state.player && person.email === state.player.email;
+            return '<div class="rank-row"><span class="rank-num ' + (index < 3 ? "top" : "") + '">' + String(index + 1).padStart(2, "0") + '</span>' +
+              '<div class="rank-person"><span class="avatar">' + escapeHtml(initials(person.name)) + '</span><div><strong>' + escapeHtml(person.name) + (mine ? " · you" : "") + '</strong>' +
+              '<small>' + (index === 0 ? "Leading the night" : "Fest player") + '</small></div></div>' +
+              '<span class="chip-amount">' + Number(person.chips).toLocaleString() + '</span></div>';
+          }).join("");
+      }
+
+      function renderPlayer() {
+        var signIn = document.getElementById("headerSignIn");
+        document.getElementById("employeeBadge").hidden = !state.interviewRecord.hired;
+        if (state.player) {
+          document.getElementById("playerMessage").textContent = "Good to have you here, " + state.player.name.split(/\s+/)[0] + ". Your stack is ready.";
+          document.getElementById("chipBalance").textContent = Number(state.player.chips).toLocaleString();
+          document.getElementById("playerAction").textContent = "You're in";
+          document.getElementById("playerAction").disabled = true;
+          signIn.textContent = state.player.name.split(/\s+/)[0];
+          var seated = games.find(function (game) { return game.id === state.joinedTable; });
+          document.getElementById("mySeat").textContent = seated ? "You're seated at " + seated.name + "." : "Pick a table to take your seat.";
+        } else {
+          document.getElementById("playerMessage").textContent = "Sign up to get your first stack of chips and join a table.";
+          document.getElementById("chipBalance").textContent = "—";
+          document.getElementById("playerAction").textContent = "Get started";
+          document.getElementById("playerAction").disabled = false;
+          signIn.textContent = "Sign up";
+          document.getElementById("mySeat").textContent = "";
+        }
+        document.getElementById("playerCount").textContent = (128 + Math.max(0, state.leaderboard.length - initialState.leaderboard.length)).toLocaleString();
+      }
+
+      function renderInterviewRecord() {
+        var record = state.interviewRecord;
+        document.getElementById("interviewRecord").textContent = record.wins + " wins · " + record.losses +
+          (record.losses === 1 ? " loss" : " losses");
+      }
+
+      var rawFeedback = [
+        "III;1796235900;aHR0cHM6Ly9waWNzdW0ucGhvdG9zL3NlZWQvc25zLW93bC8xMjA=;Used it at 2 AM. It judged me silently. Still useful.",
+        "IV;1795870800;aHR0cHM6Ly9waWNzdW0ucGhvdG9zL3NlZWQvc25zLW1vbS8xMjA=;My mom found this site. Now she uses it more than me.",
+        "V;1796262600;aHR0cHM6Ly9waWNzdW0ucGhvdG9zL3NlZWQvc25zLWJvc3MvMTIw;Found what I needed faster than my excuses.",
+        "II;1795967100;aHR0cHM6Ly9waWNzdW0ucGhvdG9zL3NlZWQvc25zLXNwaW4vMTIw;.won sdneirf tseb era I dna rennips gnidaol ehT",
+        "V;1796112600;aHR0cHM6Ly9waWNzdW0ucGhvdG9zL3NlZWQvc25zLWVuZW15LzEyMA==;Recommended it to my enemies. Now they're productive."
+      ];
+      var feedbackReactions = {
+        "Used it at 2 AM. It judged me silently. Still useful.": "I was not judging. I was monitoring the late-night chip supply.",
+        "My mom found this site. Now she uses it more than me.": "Please tell her the house rules are still just for fun.",
+        "Found what I needed faster than my excuses.": "A speedy win! I shall try not to look too smug.",
+        "The loading spinner and I are best friends now.": "At last, someone understands my dramatic pauses.",
+        "Recommended it to my enemies. Now they're productive.": "Rivals with better focus? This could get interesting."
+      };
+      var feedbackAverageMood = "HAPPY";
+
+      function decodeFeedback(line) {
+        var fields = line.split(";");
+        var ratings = { I: 1, II: 2, III: 3, IV: 4, V: 5 };
+        var rating = ratings[fields[0]];
+        var timestamp = Number(fields[1]);
+        if (fields.length !== 4 || !rating || !Number.isFinite(timestamp) || timestamp <= 0) {
+          throw new Error("Invalid feedback record: " + line);
+        }
+        var commentText = fields[3];
+        if (commentText === ".won sdneirf tseb era I dna rennips gnidaol ehT") {
+          commentText = commentText.split("").reverse().join("");
+        }
+        return {
+          rating: rating,
+          timestamp: timestamp,
+          photo: atob(fields[2]),
+          comment: commentText
+        };
+      }
+
+      function feedbackMoodFor(average) {
+        if (average >= 4) return "HAPPY";
+        if (average >= 3) return "NEUTRAL";
+        return "SAD";
+      }
+
+      function formatFeedbackDate(timestamp) {
+        var date = new Date(timestamp * 1000);
+        return {
+          iso: date.toISOString(),
+          label: new Intl.DateTimeFormat("en-IN", {
+            timeZone: "Asia/Kolkata",
+            day: "numeric",
+            month: "short",
+            year: "numeric",
+            hour: "numeric",
+            minute: "2-digit",
+            hour12: true
+          }).format(date) + " IST"
+        };
+      }
+
+      function renderFeedback() {
+        var feedback = rawFeedback.map(decodeFeedback).sort(function (a, b) { return b.timestamp - a.timestamp; });
+        var average = feedback.reduce(function (sum, review) { return sum + review.rating; }, 0) / feedback.length;
+        var mood = feedbackMoodFor(average);
+        var moodCopy = {
+          HAPPY: "Chip's mood: HAPPY",
+          NEUTRAL: "Chip's mood: NEUTRAL",
+          SAD: "Chip's mood: SAD"
+        };
+        var cards = document.getElementById("feedbackCards");
+        cards.textContent = "";
+        document.getElementById("feedbackAverage").textContent = average.toFixed(1);
+        document.getElementById("feedbackCount").textContent = feedback.length + (feedback.length === 1 ? " review" : " reviews");
+        document.getElementById("feedbackMoodSummary").textContent = moodCopy[mood];
+
+        var ratingTrack = document.getElementById("feedbackRatingTrack");
+        ratingTrack.setAttribute("aria-valuenow", average.toFixed(1));
+        ratingTrack.setAttribute("aria-valuetext", average.toFixed(1) + " out of 5 stars");
+        document.getElementById("feedbackRatingFill").style.width = (average / 5 * 100) + "%";
+
+        feedback.forEach(function (review) {
+          var card = document.createElement("article");
+          var header = document.createElement("div");
+          var photoLink = document.createElement("a");
+          var photo = document.createElement("img");
+          var reviewer = document.createElement("div");
+          var reviewerName = document.createElement("strong");
+          var stars = document.createElement("span");
+          var date = document.createElement("time");
+          var commentText = document.createElement("p");
+          var reaction = document.createElement("div");
+          var reactionLabel = document.createElement("strong");
+          var reactionText = document.createElement("span");
+          var formattedDate = formatFeedbackDate(review.timestamp);
+
+          card.className = "feedback-card";
+          header.className = "feedback-card-head";
+          photoLink.className = "feedback-photo-link";
+          photoLink.href = review.photo;
+          photoLink.target = "_blank";
+          photoLink.rel = "noopener noreferrer";
+          photo.alt = "Player profile photo";
+          photo.className = "feedback-photo";
+          photo.loading = "lazy";
+          photo.src = review.photo;
+          photoLink.appendChild(photo);
+
+          reviewer.className = "feedback-reviewer";
+          reviewerName.textContent = "Guest player";
+          stars.className = "feedback-stars";
+          stars.setAttribute("role", "img");
+          stars.setAttribute("aria-label", review.rating + " out of 5 stars");
+          for (var index = 1; index <= 5; index += 1) {
+            var star = document.createElement("span");
+            star.textContent = index <= review.rating ? "★" : "☆";
+            if (index > review.rating) star.className = "empty";
+            stars.appendChild(star);
+          }
+          reviewer.appendChild(reviewerName);
+          reviewer.appendChild(stars);
+
+          date.className = "feedback-date";
+          date.dateTime = formattedDate.iso;
+          date.textContent = formattedDate.label;
+          header.appendChild(photoLink);
+          header.appendChild(reviewer);
+          header.appendChild(date);
+
+          commentText.className = "feedback-comment";
+          commentText.textContent = review.comment;
+          reaction.className = "feedback-reaction";
+          reactionLabel.textContent = "Chip reacts";
+          reactionText.textContent = feedbackReactions[review.comment];
+          reaction.appendChild(reactionLabel);
+          reaction.appendChild(reactionText);
+          card.appendChild(header);
+          card.appendChild(commentText);
+          card.appendChild(reaction);
+          cards.appendChild(card);
+        });
+        return mood;
+      }
+
+      function render() {
+        renderTables();
+        renderLeaderboard();
+        renderPlayer();
+        renderInterviewRecord();
+      }
+
+      function toggleSeat(tableId) {
+        var game = games.find(function (item) { return item.id === tableId; });
+        if (!game) return;
+        if (!state.player) {
+          openModal("signupModal");
+          showToast("Sign up first to take a seat.");
+          return;
+        }
+        if (state.joinedTable === tableId) {
+          game.players = Math.max(0, game.players - 1);
+          state.joinedTable = null;
+          showToast("You've left " + game.name + ".");
+        } else if (state.joinedTable) {
+          showToast("Leave your current table before joining another.");
+          return;
+        } else if (game.players >= game.capacity) {
+          showToast("Sorry, that table just filled up.");
+          return;
+        } else {
+          game.players += 1;
+          state.joinedTable = tableId;
+          showToast("You're in at " + game.name + "!");
+        }
+        saveState();
+        render();
+      }
+
+      function openModal(id) {
+        var modal = document.getElementById(id);
+        modal.classList.add("open");
+        var input = modal.querySelector("input");
+        if (input) window.setTimeout(function () { input.focus(); }, 40);
+      }
+
+      function closeModal(modal) {
+        modal.classList.remove("open");
+      }
+
+      var toastTimer;
+      function showToast(message) {
+        var toast = document.getElementById("toast");
+        toast.textContent = message;
+        toast.classList.add("show");
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () { toast.classList.remove("show"); }, 2600);
+      }
+
+      var mascotLines = {
+        click: ["Great click! The luck is really clicking.", "Nice move. I like your confidence."],
+        input: ["A name for the leaderboard—love the ambition.", "Your chip stack is about to meet its favorite player."],
+        hover: ["You noticed the feathers! You're already my favorite.", "A little owl appreciation? Excellent taste."],
+        scroll: ["You made it to the bottom! I saved you a seat.", "Every great casino night needs an explorer. That's you."],
+        copy: ["Taking notes? I admire a well-prepared player.", "A keepsake from the house? How sweet."],
+        doubleClick: ["Two clicks, double the enthusiasm. I like it!", "Quick hands! The dealer's going to love you."],
+        resize: ["Making room for more fun? Good thinking.", "A fresh view for a fresh winning streak."],
+        bored: ["Hello? I polished every chip while you were away.", "Still there? I was about to challenge the dealer to a staring contest."],
+        missedYou: ["You're back! I kept your seat warm.", "There you are! The tables missed you. I definitely did not."],
+        wakeUp: ["There you are! Let's make this a lucky night.", "Welcome back to the action. I've got a good feeling."]
+      };
+      var moodTone = {
+        HAPPY: { before: "", after: "" },
+        BORED: { before: "Oh, you're still here. ", after: " I was enjoying the quiet." },
+        "MISSED YOU": { before: "", after: "" },
+        ANNOYED: { before: "Really? ", after: " I'm putting the chips under lock." },
+        CONFIDENT: { before: "", after: "" },
+        NERVOUS: { before: "Uh, ", after: " I hope that landed." },
+        PANICKING: { before: "Okay—deep breaths. ", after: " Is the exit still behind me?" },
+        NEUTRAL: { before: "The ledger says ", after: " I'll take that as a fair hand." },
+        SAD: { before: "Oof. ", after: " I'll try to win you over next round." },
+        SMUG: { before: "Mmm, ", after: " Try that fix and I'll be impressed." },
+        SCARED: { before: "Help! ", after: " This owl would like to file an appeal." }
+      };
+      var mascotLastLine = {};
+      var mascotLastComment = 0;
+      var mascotSpeechQueue = [];
+      var mascotSpeechTimer = null;
+      var lastFormRoast = {};
+      var mascotHideTimer;
+      var idleTimer;
+      var moodReturnTimer;
+      var moodAnimationTimer;
+      var wakeUpTimer;
+      var missedYouTimer;
+      var wantsWakeUp = false;
+      var mascotMood = "HAPPY";
+      var interviewActive = false;
+      var takeoverRescued = false;
+      var hostileActive = false;
+      var rescueInProgress = false;
+      var takeoverTimer = null;
+      var rescueTimer = null;
+      var bouncerWrongAttempts = 0;
+      var bouncerTimer = null;
+      var bouncerRemaining = 15;
+      var bouncerLocked = false;
+      var bouncerGateActive = false;
+      var takeoverSigilClicks = 0;
+      var takeoverSigilTimer = null;
+      var currentEra = "now";
+      var eraPrefixes = {
+        "1999": ["Hold on, this is loading on dial-up… ", "GeoCities guestbook says: "],
+        "2010": ["Ooh, glossy! ", "Web 2.0 says: "],
+        "2077": ["Neural link says: ", "Cyber update: "]
+      };
+      var lastEraPrefix = {};
+      var mascotLine = document.getElementById("mascotLine");
+      var mascotBubble = document.getElementById("mascotBubble");
+      var mascotElement = document.getElementById("mascot");
+      var mascotPortrait = document.getElementById("mascotPortrait");
+      var mascotArt = document.getElementById("mascotArt");
+      var mascotMoodLabel = document.getElementById("mascotMood");
+      mascotHideTimer = window.setTimeout(function () { mascotBubble.classList.remove("visible"); }, 3000);
+
+      function setMood(mood) {
+        if (mascotMood === mood) return;
+        mascotMood = mood;
+        var moodClass = { "MISSED YOU": "missed" }[mood] || mood.toLowerCase();
+        window.clearTimeout(moodReturnTimer);
+        window.clearTimeout(moodAnimationTimer);
+        window.clearTimeout(missedYouTimer);
+        if (mood !== "BORED") {
+          window.clearTimeout(wakeUpTimer);
+          wantsWakeUp = false;
+        }
+        mascotBubble.classList.remove("visible");
+        mascotPortrait.classList.remove("mood-happy", "mood-bored", "mood-missed", "mood-annoyed", "mood-confident", "mood-nervous", "mood-panicking", "mood-neutral", "mood-sad", "mood-smug", "mood-scared", "mood-change");
+        mascotPortrait.classList.add("mood-" + moodClass, "mood-change");
+        mascotArt.classList.remove("face-happy", "face-bored", "face-missed", "face-annoyed", "face-nervous", "face-panicking", "face-neutral", "face-sad", "face-smug", "face-scared");
+        mascotArt.classList.add("face-" + (mood === "CONFIDENT" ? "happy" : moodClass));
+        mascotElement.classList.remove("is-bored", "is-missed", "is-annoyed", "is-confident", "is-nervous", "is-panicking", "is-neutral", "is-sad", "is-smug", "is-scared");
+        if (mood !== "HAPPY") mascotElement.classList.add("is-" + moodClass);
+        mascotMoodLabel.textContent = mood;
+        mascotArt.setAttribute("aria-label", "Chip the House Owl, " + mood.toLowerCase());
+        void mascotPortrait.offsetWidth;
+        moodAnimationTimer = window.setTimeout(function () { mascotPortrait.classList.remove("mood-change"); }, 700);
+      }
+
+      function holdMood(mood, duration, returnMood) {
+        setMood(mood);
+        window.clearTimeout(moodReturnTimer);
+        moodReturnTimer = window.setTimeout(function () { setMood(returnMood || feedbackAverageMood); }, duration);
+      }
+
+      function scheduleMissedYou() {
+        window.clearTimeout(missedYouTimer);
+        var delay = Math.max(0, 2000 - (Date.now() - mascotLastComment));
+        missedYouTimer = window.setTimeout(function () {
+          if (document.hidden) return;
+          if (Date.now() - mascotLastComment < 2000) {
+            scheduleMissedYou();
+            return;
+          }
+          holdMood("MISSED YOU", 3500, mascotMood);
+          comment("missedYou");
+        }, delay);
+      }
+
+      function resetIdleTimer() {
+        window.clearTimeout(idleTimer);
+        if (document.hidden || interviewActive || hostileActive || bouncerGateActive) return;
+        idleTimer = window.setTimeout(function () {
+          setMood("BORED");
+          comment("bored");
+        }, 15000);
+      }
+
+      function scheduleWakeUp() {
+        if (!wantsWakeUp || mascotMood !== "BORED") return;
+        window.clearTimeout(wakeUpTimer);
+        var delay = Math.max(0, 2000 - (Date.now() - mascotLastComment));
+        wakeUpTimer = window.setTimeout(function () {
+          wakeUpTimer = null;
+          if (mascotMood !== "BORED" || !wantsWakeUp) return;
+          wantsWakeUp = false;
+          setMood(feedbackAverageMood);
+          comment("wakeUp");
+        }, delay);
+      }
+
+      function noteActivity() {
+        if (mascotMood === "BORED") {
+          wantsWakeUp = true;
+          scheduleWakeUp();
+        }
+        resetIdleTimer();
+      }
+
+      function comment(action, exactLine) {
+        var now = Date.now();
+        if (now - mascotLastComment < 2000) return;
+        var lines = mascotLines[action] || [];
+        var index = mascotLastLine[action] === 0 ? 1 : 0;
+        var tone = moodTone[mascotMood];
+        var baseLine = exactLine || lines[index];
+        var line = baseLine ? eraComment(tone.before + baseLine + tone.after) : "";
+        if (!line || line === mascotLine.textContent) {
+          if (lines.length < 2) return;
+          index = index === 0 ? 1 : 0;
+          baseLine = exactLine || lines[index];
+          line = eraComment(tone.before + baseLine + tone.after);
+        }
+        mascotLastLine[action] = index;
+        mascotLastComment = now;
+        mascotLine.textContent = line;
+        mascotBubble.classList.add("visible");
+        window.clearTimeout(mascotHideTimer);
+        mascotHideTimer = window.setTimeout(function () { mascotBubble.classList.remove("visible"); }, 3000);
+        scheduleWakeUp();
+      }
+
+      function canMascotComment() {
+        return !hostileActive && !bouncerGateActive;
+      }
+
+      function queueMascotSpeech(mood, line) {
+        mascotSpeechQueue.push({ mood: mood, line: line });
+        processMascotSpeechQueue();
+      }
+
+      function processMascotSpeechQueue() {
+        if (mascotSpeechTimer || !mascotSpeechQueue.length) return;
+        var delay = Math.max(0, 2000 - (Date.now() - mascotLastComment));
+        mascotSpeechTimer = window.setTimeout(function () {
+          mascotSpeechTimer = null;
+          var speech = mascotSpeechQueue.shift();
+          setMood(speech.mood);
+          comment("queuedSpeech", speech.line);
+          processMascotSpeechQueue();
+        }, delay);
+      }
+
+      function eraComment(line) {
+        var prefixes = eraPrefixes[currentEra];
+        if (!prefixes) return line;
+        var index = lastEraPrefix[currentEra] === 0 ? 1 : 0;
+        lastEraPrefix[currentEra] = index;
+        return prefixes[index] + line;
+      }
+
+      function setEra(era, persist) {
+        var knownEras = ["1999", "2010", "2077"];
+        if (era !== "now" && knownEras.indexOf(era) === -1) return;
+        document.body.classList.remove("era-1999", "era-2010", "era-2077", "era-now");
+        document.body.classList.add("era-" + era);
+        currentEra = era;
+
+        var descriptions = {
+          "1999": "Dial-up days: tiled pixels and a guestbook.",
+          "2010": "Glossy gradients and Web 2.0 sparkle.",
+          "2077": "Neon futures, holograms, and cyan glow.",
+          "now": "Midnight lights, champagne gold, and the 2027 countdown."
+        };
+        document.getElementById("eraName").textContent = era === "now" ? "NOW" : era;
+        document.getElementById("eraDescription").textContent = descriptions[era];
+        document.getElementById("visitorCounter").hidden = era !== "1999";
+        document.getElementById("web20Badge").hidden = era !== "2010";
+        document.querySelectorAll("[data-era]").forEach(function (button) {
+          button.setAttribute("aria-pressed", String(button.getAttribute("data-era") === era));
+        });
+
+        var colors = { "1999": "#e4dfc9", "2010": "#d9e8ef", "2077": "#050811", "now": "#090a14" };
+        document.querySelector('meta[name="theme-color"]').setAttribute("content", colors[era]);
+        if (persist !== false) {
+          try {
+            localStorage.setItem(ERA_STORAGE_KEY, era);
+          } catch (error) {
+            console.error("Could not save the selected era:", error);
+            showToast("Your browser couldn't save this era setting.");
+          }
+        }
+      }
+
+      function showBouncerGate() {
+        var alreadyPassed = false;
+        try {
+          alreadyPassed = sessionStorage.getItem(BOUNCER_SESSION_KEY) === "true";
+        } catch (error) {
+          console.error("Could not read the bouncer session:", error);
+        }
+        if (alreadyPassed) {
+          document.getElementById("bouncerNotice").hidden = false;
+          return;
+        }
+        var gate = document.getElementById("bouncerGate");
+        bouncerGateActive = true;
+        window.clearTimeout(idleTimer);
+        gate.hidden = false;
+        document.body.classList.add("bouncer-locked");
+        document.getElementById("appShell").inert = true;
+        document.getElementById("bouncerAnswer").focus();
+      }
+
+      function unlockBouncer() {
+        document.getElementById("bouncerGate").hidden = true;
+        bouncerGateActive = false;
+        document.body.classList.remove("bouncer-locked");
+        document.getElementById("appShell").inert = false;
+        document.getElementById("bouncerNotice").hidden = false;
+        var welcome = "That's right—roulette spins, and the gate opens. Welcome in!";
+        document.getElementById("bouncerMessage").textContent = "Chip: " + welcome;
+        setMood("HAPPY");
+        queueMascotSpeech("HAPPY", welcome);
+        try {
+          sessionStorage.setItem(BOUNCER_SESSION_KEY, "true");
+        } catch (error) {
+          console.error("Could not save the bouncer session:", error);
+          showToast("Chip couldn't remember this pass for the current tab.");
+        }
+        resetIdleTimer();
+      }
+
+      function lockBouncer() {
+        bouncerRemaining = 15;
+        bouncerLocked = true;
+        var answer = document.getElementById("bouncerAnswer");
+        var submit = document.querySelector("#bouncerForm button");
+        var countdown = document.getElementById("bouncerCountdown");
+        answer.disabled = true;
+        submit.disabled = true;
+        countdown.hidden = false;
+        document.getElementById("bouncerSeconds").textContent = String(bouncerRemaining);
+        document.getElementById("bouncerMessage").textContent += " The door is locked for 15 seconds.";
+        queueMascotSpeech("SMUG", "Three strikes. The door is taking a 15-second break.");
+        bouncerTimer = window.setInterval(function () {
+          bouncerRemaining -= 1;
+          document.getElementById("bouncerSeconds").textContent = String(bouncerRemaining);
+          if (bouncerRemaining <= 0) {
+            window.clearInterval(bouncerTimer);
+            bouncerTimer = null;
+            bouncerWrongAttempts = 0;
+            bouncerLocked = false;
+            answer.disabled = false;
+            submit.disabled = false;
+            countdown.hidden = true;
+            document.getElementById("bouncerMessage").textContent = "Time's up. The door is open for another guess.";
+            answer.focus();
+          }
+        }, 1000);
+      }
+
+      document.getElementById("bouncerForm").addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (bouncerLocked) return;
+        var answer = document.getElementById("bouncerAnswer");
+        if (answer.value.trim().toLowerCase() === "roulette") {
+          unlockBouncer();
+          return;
+        }
+        var wrongLines = [
+          "Not quite. Think of the table with the spinning wheel.",
+          "That answer folded early. Name the game where you pick a number.",
+          "Chip's feathers say no. Trust the spin and try again."
+        ];
+        var line = wrongLines[bouncerWrongAttempts % wrongLines.length];
+        bouncerWrongAttempts += 1;
+        answer.value = "";
+        document.getElementById("bouncerMessage").textContent = "Chip: " + line;
+        queueMascotSpeech("SMUG", line);
+        if (bouncerWrongAttempts >= 3) lockBouncer();
+      });
+
+      function startHostileTakeover() {
+        if (takeoverRescued || hostileActive) return;
+        hostileActive = true;
+        window.clearTimeout(idleTimer);
+        document.body.classList.add("hostile-attack");
+        document.getElementById("appShell").inert = true;
+        mascotElement.classList.add("is-trapped");
+        setMood("SCARED");
+        mascotLine.textContent = "Help! Moxie trapped me. Psst... triple-click the Crown & Circuit logo.";
+        mascotBubble.classList.add("visible");
+        window.clearTimeout(mascotHideTimer);
+        takeoverTimer = window.setTimeout(function () {
+          document.body.classList.add("hostile-showdown");
+          document.getElementById("takeoverOverlay").hidden = false;
+        }, 5000);
+      }
+
+      function rescueMascot() {
+        if (!hostileActive || rescueInProgress) return;
+        rescueInProgress = true;
+        window.clearTimeout(takeoverSigilTimer);
+        document.getElementById("takeoverSigil").disabled = true;
+        document.getElementById("takeoverTitle").textContent = "System restore in progress...";
+        document.getElementById("takeoverStatus").textContent = "Reversing the damage. Moxie has been logged out.";
+        document.body.classList.remove("hostile-attack", "hostile-showdown");
+        document.body.classList.add("hostile-rescuing");
+        rescueTimer = window.setTimeout(function () {
+          document.body.classList.remove("hostile-rescuing");
+          document.getElementById("takeoverOverlay").hidden = true;
+          document.getElementById("appShell").inert = false;
+          mascotElement.classList.remove("is-trapped");
+          hostileActive = false;
+          takeoverRescued = true;
+          setMood("HAPPY");
+          mascotLine.textContent = "I'm free! Thanks for having my back.";
+          mascotBubble.classList.add("visible");
+          window.clearTimeout(mascotHideTimer);
+          mascotHideTimer = window.setTimeout(function () { mascotBubble.classList.remove("visible"); }, 3000);
+          try {
+            localStorage.setItem(HOSTILE_STORAGE_KEY, "true");
+          } catch (error) {
+            console.error("Could not save the takeover security status:", error);
+            showToast("Chip couldn't save the security upgrade. Moxie may return after refresh.");
+          }
+          window.setTimeout(showBouncerGate, 2500);
+        }, 5000);
+      }
+
+      function initializeSecurity() {
+        try {
+          takeoverRescued = localStorage.getItem(HOSTILE_STORAGE_KEY) === "true";
+        } catch (error) {
+          console.error("Could not read the takeover security status:", error);
+          showToast("Chip couldn't read the security record.");
+        }
+        if (takeoverRescued) {
+          showBouncerGate();
+          return;
+        }
+        var delay = 30000 + Math.floor(Math.random() * 30001);
+        takeoverTimer = window.setTimeout(startHostileTakeover, delay);
+      }
+
+      document.getElementById("takeoverSigil").addEventListener("click", function () {
+        if (!hostileActive || rescueInProgress || !document.body.classList.contains("hostile-showdown")) return;
+        takeoverSigilClicks += 1;
+        window.clearTimeout(takeoverSigilTimer);
+        if (takeoverSigilClicks >= 3) {
+          rescueMascot();
+          return;
+        }
+        takeoverSigilTimer = window.setTimeout(function () { takeoverSigilClicks = 0; }, 2500);
+      });
+
+      var runawayAttempts = 0;
+      var runawayLocked = false;
+      var runawayButton = document.getElementById("claimChips");
+      var runawayMoves = [[34, -12], [-30, 12], [20, -8]];
+      var runawayLines = [
+        "Not so fast. Keep up, chip-chaser.",
+        "Missed me again. An owl has the high ground.",
+        "I could do this all night. Probably."
+      ];
+      runawayButton.addEventListener("mouseenter", function () {
+        if (runawayLocked || runawayAttempts >= 4) return;
+        runawayLocked = true;
+        window.setTimeout(function () { runawayLocked = false; }, 1000);
+        holdMood("ANNOYED", 3500);
+        if (runawayAttempts === 3) {
+          comment("runaway", "Fine. You win.");
+          runawayAttempts += 1;
+          runawayButton.setAttribute("aria-label", "Get my 1,000 chips. Chip has given up.");
+          return;
+        }
+        var move = runawayMoves[runawayAttempts];
+        runawayButton.style.transform = "translate(" + move[0] + "px, " + move[1] + "px)";
+        comment("runaway", runawayLines[runawayAttempts]);
+        runawayAttempts += 1;
+      });
+      mascotLines.runaway = runawayLines;
+      runawayButton.addEventListener("click", function () {
+        if (runawayAttempts >= 4) runawayButton.classList.add("gave-up");
+      });
+
+      ["mousemove", "keydown", "scroll", "click", "input", "pointerdown", "touchstart", "copy", "dblclick", "resize"].forEach(function (eventName) {
+        window.addEventListener(eventName, noteActivity, { passive: eventName === "mousemove" || eventName === "scroll" || eventName === "touchstart" });
+      });
+      var wasAway = false;
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+          wasAway = true;
+          window.clearTimeout(idleTimer);
+          window.clearTimeout(missedYouTimer);
+          return;
+        }
+        if (wasAway) {
+          wasAway = false;
+          if (!interviewActive && canMascotComment()) scheduleMissedYou();
+        }
+        resetIdleTimer();
+      });
+
+      document.addEventListener("click", function (event) {
+        if (canMascotComment() && event.target.closest("button, a")) comment("click");
+      });
+      document.addEventListener("input", function (event) {
+        if (canMascotComment() && event.target.matches("input, textarea")) comment("input");
+      });
+      document.getElementById("mascotArt").addEventListener("mouseenter", function () { if (canMascotComment()) comment("hover"); });
+      document.addEventListener("copy", function () { if (canMascotComment()) comment("copy"); });
+      document.addEventListener("dblclick", function () { if (canMascotComment()) comment("doubleClick"); });
+      var hasScrolledToBottom = false;
+      window.addEventListener("scroll", function () {
+        var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8;
+        if (canMascotComment() && atBottom && !hasScrolledToBottom) comment("scroll");
+        hasScrolledToBottom = atBottom;
+      }, { passive: true });
+      window.addEventListener("resize", function () { if (canMascotComment()) comment("resize"); });
+
+      document.getElementById("headerSignIn").addEventListener("click", function () {
+        if (!state.player) openModal("signupModal");
+        else showToast("You're signed in and ready to play.");
+      });
+      document.getElementById("playerAction").addEventListener("click", function () {
+        if (!state.player) openModal("signupModal");
+      });
+      document.getElementById("rulesButton").addEventListener("click", function () { openModal("rulesModal"); });
+      document.querySelectorAll("[data-close]").forEach(function (button) {
+        button.addEventListener("click", function () { closeModal(button.closest(".modal-backdrop")); });
+      });
+      document.querySelectorAll(".modal-backdrop").forEach(function (backdrop) {
+        backdrop.addEventListener("click", function (event) { if (event.target === backdrop) closeModal(backdrop); });
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") document.querySelectorAll(".modal-backdrop.open").forEach(closeModal);
+      });
+
+      var signupRoastOptions = {
+        nameEmpty: ["A blank name is a mystery novel. Add a name between 2 and 24 characters.", "No name, no seat label. Give me at least 2 characters, up to 24."],
+        nameShort: ["That name barely made it past the door. Use at least 2 characters.", "A one-letter name is a tiny plot twist. Add one more character."],
+        nameLong: ["That name is a whole novella. Trim it to 24 characters or fewer.", "The leaderboard has limited shelf space. Shorten your name to 24 characters."],
+        emailEmpty: ["No email means no chip receipt. Add your college address to continue.", "Your email field is playing hide-and-seek. Add an address like name@example.com."],
+        emailFormat: ["That address lost its @ on the way here. Try name@example.com.", "That email doesn't look deliverable. Use the format name@example.com."],
+        emailDuplicate: ["That email already has a seat. Try another address, like name@example.com.", "We already dealt that email in. Use a different address to join."]
+      };
+
+      function nextSignupRoast(rule) {
+        var choices = signupRoastOptions[rule];
+        var index = lastFormRoast[rule] === 0 ? 1 : 0;
+        lastFormRoast[rule] = index;
+        return choices[index];
+      }
+
+      function rejectSignup(rule, errorElement) {
+        var roast = nextSignupRoast(rule);
+        errorElement.textContent = roast;
+        setMood("SMUG");
+        queueMascotSpeech("SMUG", roast);
+      }
+
+      document.getElementById("signupForm").addEventListener("submit", function (event) {
+        event.preventDefault();
+        var name = document.getElementById("playerName").value.trim().replace(/\s+/g, " ");
+        var email = document.getElementById("playerEmail").value.trim().toLowerCase();
+        var error = document.getElementById("formError");
+        if (!name) { rejectSignup("nameEmpty", error); return; }
+        if (name.length < 2) { rejectSignup("nameShort", error); return; }
+        if (name.length > 24) { rejectSignup("nameLong", error); return; }
+        if (!email) { rejectSignup("emailEmpty", error); return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { rejectSignup("emailFormat", error); return; }
+        var existing = state.leaderboard.find(function (person) { return person.email.toLowerCase() === email; });
+        if (existing) { rejectSignup("emailDuplicate", error); return; }
+        state.player = { name: name, email: email, chips: 1000 };
+        state.leaderboard.push(state.player);
+        saveState();
+        render();
+        closeModal(document.getElementById("signupModal"));
+        document.getElementById("signupForm").reset();
+        error.textContent = "";
+        setMood("HAPPY");
+        queueMascotSpeech("HAPPY", "Lovely details—your seat and 1,000 chips are ready.");
+        showToast("Welcome in, " + name.split(/\s+/)[0] + " — 1,000 chips are yours.");
+      });
+
+      var interviewQuestionBank = [
+        {
+          question: "Why should Crown & Circuit hire Obsidian Casino over a toaster?",
+          replies: [
+            { kind: "witty", text: "The toaster has never hosted a blackjack night. We have." },
+            { kind: "safe", text: "Obsidian Casino makes it easy for students to find a table and have fun." },
+            { kind: "cringe", text: "Because I am very good at making toast. Wait, wrong interview." }
+          ]
+        },
+        {
+          question: "What makes Obsidian Casino a safer kind of casino night?",
+          replies: [
+            { kind: "witty", text: "Our chips are for bragging rights, not bank accounts." },
+            { kind: "safe", text: "Obsidian Casino uses play chips only. They are never bought or redeemed." },
+            { kind: "cringe", text: "We once tried real money. The calculator got stage fright." }
+          ]
+        },
+        {
+          question: "What happens when a player runs out of chips?",
+          replies: [
+            { kind: "witty", text: "They still keep the memories. And the complimentary snacks." },
+            { kind: "safe", text: "They can keep enjoying the event; nobody can buy more chips." },
+            { kind: "cringe", text: "I lend them my emergency acorn. It is not legal tender." }
+          ]
+        },
+        {
+          question: "How do you welcome someone who has never played?",
+          replies: [
+            { kind: "witty", text: "We deal the cards, explain the rules, and skip the pop quiz." },
+            { kind: "safe", text: "We offer a simple rules guide and a friendly seat at a table." },
+            { kind: "cringe", text: "I explain poker using interpretive dance. It needs work." }
+          ]
+        },
+        {
+          question: "Why show live seat availability instead of making guests guess?",
+          replies: [
+            { kind: "witty", text: "The only mystery should be where the roulette ball lands." },
+            { kind: "safe", text: "Players can see open seats before choosing a table." },
+            { kind: "cringe", text: "We asked a crystal ball. It was fully booked." }
+          ]
+        },
+        {
+          question: "How does Obsidian Casino decide who had the biggest night?",
+          replies: [
+            { kind: "witty", text: "The leaderboard counts chips, not dramatic victory speeches." },
+            { kind: "safe", text: "It sorts players by their chip balances and shows the top five." },
+            { kind: "cringe", text: "We make the tallest player hold the trophy. Very fair." }
+          ]
+        },
+        {
+          question: "What does a first-time guest need to join the action?",
+          replies: [
+            { kind: "witty", text: "A name, a college email, and a wildly optimistic poker face." },
+            { kind: "safe", text: "Sign up once and receive a starting stack of 1,000 chips." },
+            { kind: "cringe", text: "A tuxedo, a secret handshake, and a tiny top hat. Kidding." }
+          ]
+        },
+        {
+          question: "Where do you see Obsidian Casino in five minutes?",
+          replies: [
+            { kind: "witty", text: "Right here, making campus nights feel like a winning hand." },
+            { kind: "safe", text: "Helping more students find games and enjoy the fest." },
+            { kind: "cringe", text: "On the moon, dealing cards to a very confused cheese." }
+          ]
+        }
+      ];
+      var interviewerReactions = {
+        witty: ["I did not expect the owl to have a filing system for comebacks.", "Point taken. I will add 'quick-witted' to the notes."],
+        safe: ["A sensible answer. My clipboard appreciates the clarity.", "Steady and solid. I can work with that."],
+        cringe: ["I am writing that down under 'memorable, somehow.'", "That answer took a scenic route. Let's keep going."],
+        timeout: ["Silence is an answer. Not my favorite one.", "The clock has spoken. It sounds a little judgmental."],
+        counter: ["An unexpected question. I respect the role reversal.", "I was not ready for the candidate to bring a clipboard."]
+      };
+      var interview = {
+        active: false,
+        questions: [],
+        currentQuestion: null,
+        questionIndex: 0,
+        round: 0,
+        answerOpen: false,
+        confidence: 100,
+        patience: 100,
+        wittyStreak: 0,
+        wittyTotal: 0,
+        counterUsed: false,
+        deadline: 0,
+        timerInterval: null,
+        typewriterInterval: null,
+        nextRoundTimer: null
+      };
+
+      function shuffle(items) {
+        var shuffled = items.slice();
+        for (var index = shuffled.length - 1; index > 0; index -= 1) {
+          var swapIndex = Math.floor(Math.random() * (index + 1));
+          var item = shuffled[index];
+          shuffled[index] = shuffled[swapIndex];
+          shuffled[swapIndex] = item;
+        }
+        return shuffled;
+      }
+
+      function interviewMood(confidence) {
+        if (confidence > 65) return "CONFIDENT";
+        if (confidence > 35) return "NERVOUS";
+        return "PANICKING";
+      }
+
+      function updateInterviewMeters() {
+        var candidateMood = interviewMood(interview.confidence);
+        document.getElementById("confidenceValue").textContent = interview.confidence + "%";
+        document.getElementById("confidenceFill").style.width = interview.confidence + "%";
+        document.getElementById("confidenceFill").className = "meter-fill confidence" +
+          (candidateMood === "NERVOUS" ? " nervous" : candidateMood === "PANICKING" ? " panicking" : "");
+        document.getElementById("patienceValue").textContent = interview.patience + "%";
+        document.getElementById("patienceFill").style.width = interview.patience + "%";
+        document.getElementById("candidateMoodLabel").textContent = candidateMood;
+        setMood(candidateMood);
+      }
+
+      function updateCounterQuestion() {
+        var button = document.getElementById("counterQuestion");
+        var unlocked = interview.wittyTotal >= 2 && !interview.counterUsed;
+        button.disabled = !interview.active || !interview.answerOpen || !unlocked;
+        button.textContent = unlocked ? "Counter-Question · READY" : "Counter-Question · unlock after 2 witty replies";
+        document.getElementById("comboCount").innerHTML =
+          "Witty streak: <strong>" + Math.min(interview.wittyStreak, 2) + " / 3</strong>" +
+          (interview.wittyTotal >= 2 && !interview.counterUsed ? " · Counter-Question ready" : "");
+      }
+
+      function clearInterviewTimers() {
+        window.clearInterval(interview.timerInterval);
+        window.clearInterval(interview.typewriterInterval);
+        window.clearTimeout(interview.nextRoundTimer);
+      }
+
+      function updateTimer() {
+        var millisecondsLeft = Math.max(0, interview.deadline - Date.now());
+        var secondsLeft = Math.ceil(millisecondsLeft / 1000);
+        var urgent = secondsLeft <= 3;
+        document.getElementById("timerCopy").textContent = secondsLeft + "s to answer";
+        document.getElementById("timerCopy").classList.toggle("urgent", urgent);
+        document.getElementById("timerFill").style.width = Math.max(0, millisecondsLeft / 100) + "%";
+        document.getElementById("timerFill").classList.toggle("urgent", urgent);
+        if (millisecondsLeft <= 0) resolveInterviewExchange("timeout");
+      }
+
+      function startAnswerTimer() {
+        interview.answerOpen = true;
+        updateCounterQuestion();
+        interview.deadline = Date.now() + 10000;
+        document.getElementById("timerCopy").textContent = "10s to answer";
+        document.getElementById("timerCopy").classList.remove("urgent");
+        document.getElementById("timerFill").classList.remove("urgent");
+        interview.timerInterval = window.setInterval(updateTimer, 100);
+        updateTimer();
+      }
+
+      function writeInterviewQuestion(question) {
+        var display = "“" + question + "”";
+        var position = 0;
+        var output = document.getElementById("questionText");
+        output.textContent = "";
+        document.getElementById("answerGrid").hidden = true;
+        interview.typewriterInterval = window.setInterval(function () {
+          position += 1;
+          output.textContent = display.slice(0, position);
+          if (position >= display.length) {
+            window.clearInterval(interview.typewriterInterval);
+            interview.typewriterInterval = null;
+            renderInterviewAnswers();
+            startAnswerTimer();
+          }
+        }, 23);
+      }
+
+      function renderInterviewAnswers() {
+        var current = interview.currentQuestion;
+        var grid = document.getElementById("answerGrid");
+        grid.textContent = "";
+        current.replies.forEach(function (reply) {
+          var button = document.createElement("button");
+          var label = document.createElement("strong");
+          var text = document.createElement("span");
+          button.type = "button";
+          button.className = "answer-choice";
+          button.setAttribute("data-kind", reply.kind);
+          label.textContent = reply.kind.toUpperCase();
+          text.textContent = reply.text;
+          button.appendChild(label);
+          button.appendChild(text);
+          button.addEventListener("click", function () { resolveInterviewExchange(reply); });
+          grid.appendChild(button);
+        });
+        grid.hidden = false;
+      }
+
+      function startInterviewRound() {
+        if (!interview.active) return;
+        if (interview.questionIndex >= interview.questions.length) {
+          interview.questions = shuffle(interviewQuestionBank).map(function (item) {
+            return { question: item.question, replies: shuffle(item.replies) };
+          });
+          interview.questionIndex = 0;
+        }
+        interview.currentQuestion = interview.questions[interview.questionIndex];
+        interview.questionIndex += 1;
+        interview.round += 1;
+        document.getElementById("roundLabel").textContent = "Round " + interview.round + " · Moxie's question";
+        document.getElementById("interviewReaction").textContent = "Choose your answer before the timer runs out.";
+        updateCounterQuestion();
+        writeInterviewQuestion(interview.currentQuestion.question);
+      }
+
+      function flashInterviewMeter(meterId) {
+        var meter = document.getElementById(meterId);
+        meter.classList.remove("hit");
+        void meter.offsetWidth;
+        meter.classList.add("hit");
+        window.setTimeout(function () { meter.classList.remove("hit"); }, 600);
+      }
+
+      function pickReaction(kind) {
+        var options = interviewerReactions[kind];
+        return options[Math.floor(Math.random() * options.length)];
+      }
+
+      function resolveInterviewExchange(answer) {
+        if (!interview.active || !interview.answerOpen) return;
+        interview.answerOpen = false;
+        clearInterviewTimers();
+        document.getElementById("answerGrid").hidden = true;
+        var candidateLine;
+        var reactionKind;
+        var meterId;
+        var combo = false;
+
+        if (answer === "timeout") {
+          interview.confidence = Math.max(0, interview.confidence - 15);
+          interview.wittyStreak = 0;
+          candidateLine = "No answer before the timer ran out.";
+          reactionKind = "timeout";
+          meterId = "confidenceMeter";
+        } else if (answer === "counter") {
+          interview.patience = Math.max(0, interview.patience - 35);
+          interview.wittyStreak = 0;
+          interview.counterUsed = true;
+          candidateLine = "What would you do to keep play chips fun and safe?";
+          reactionKind = "counter";
+          meterId = "patienceMeter";
+        } else if (answer.kind === "witty") {
+          interview.wittyTotal += 1;
+          interview.wittyStreak += 1;
+          combo = interview.wittyStreak === 3;
+          interview.patience = Math.max(0, interview.patience - (combo ? 50 : 25));
+          if (combo) interview.wittyStreak = 0;
+          candidateLine = answer.text;
+          reactionKind = "witty";
+          meterId = "patienceMeter";
+        } else if (answer.kind === "safe") {
+          interview.wittyStreak = 0;
+          interview.patience = Math.max(0, interview.patience - 10);
+          candidateLine = answer.text;
+          reactionKind = "safe";
+          meterId = "patienceMeter";
+        } else {
+          interview.wittyStreak = 0;
+          interview.confidence = Math.max(0, interview.confidence - 20);
+          candidateLine = answer.text;
+          reactionKind = "cringe";
+          meterId = "confidenceMeter";
+        }
+
+        updateInterviewMeters();
+        updateCounterQuestion();
+        flashInterviewMeter(meterId);
+        var reaction = document.getElementById("interviewReaction");
+        reaction.innerHTML = "<strong>Chip:</strong> “" + escapeHtml(candidateLine) + "”" +
+          (combo ? " <strong>COMBO! Double patience damage.</strong>" : "") +
+          "<br><strong>Moxie:</strong> " + escapeHtml(pickReaction(reactionKind));
+
+        if (interview.patience <= 0) {
+          finishInterview(true);
+        } else if (interview.confidence <= 0) {
+          finishInterview(false);
+        } else {
+          interview.nextRoundTimer = window.setTimeout(startInterviewRound, 1700);
+        }
+      }
+
+      function finishInterview(hired) {
+        clearInterviewTimers();
+        interview.active = false;
+        interviewActive = false;
+        if (hired) {
+          state.interviewRecord.wins += 1;
+          state.interviewRecord.hired = true;
+          document.getElementById("resultTitle").textContent = "YOU'RE HIRED!";
+          document.getElementById("resultCopy").textContent = "Crown & Circuit has a new hire. Obsidian Casino has a new Employee of the Month.";
+          document.getElementById("interviewResult").className = "interview-result";
+        } else {
+          state.interviewRecord.losses += 1;
+          document.getElementById("resultTitle").textContent = "We'll get back to you…";
+          document.getElementById("resultCopy").textContent = "Moxie has a lot to think about. Chip's confidence needs a minute.";
+          document.getElementById("interviewResult").className = "interview-result loss";
+        }
+        saveState();
+        renderPlayer();
+        renderInterviewRecord();
+        document.getElementById("answerGrid").hidden = true;
+        document.getElementById("counterQuestion").disabled = true;
+        document.getElementById("interviewResult").hidden = false;
+        setMood(interviewMood(interview.confidence));
+        resetIdleTimer();
+      }
+
+      function beginInterview() {
+        clearInterviewTimers();
+        interview.active = true;
+        interviewActive = true;
+        interview.questions = shuffle(interviewQuestionBank).map(function (item) {
+          return { question: item.question, replies: shuffle(item.replies) };
+        });
+        interview.questionIndex = 0;
+        interview.round = 0;
+        interview.answerOpen = false;
+        interview.confidence = 100;
+        interview.patience = 100;
+        interview.wittyStreak = 0;
+        interview.wittyTotal = 0;
+        interview.counterUsed = false;
+        document.getElementById("interviewStart").hidden = true;
+        document.getElementById("interviewResult").hidden = true;
+        document.getElementById("answerGrid").hidden = true;
+        document.getElementById("interviewReaction").textContent = "Moxie is shuffling the question cards.";
+        updateInterviewMeters();
+        updateCounterQuestion();
+        resetIdleTimer();
+        window.setTimeout(startInterviewRound, 400);
+      }
+
+      document.getElementById("startInterview").addEventListener("click", beginInterview);
+      document.getElementById("rematch").addEventListener("click", beginInterview);
+      document.getElementById("counterQuestion").addEventListener("click", function () {
+        if (interview.active && interview.answerOpen && interview.wittyTotal >= 2 && !interview.counterUsed) {
+          resolveInterviewExchange("counter");
+        }
+      });
+      document.querySelectorAll("[data-era]").forEach(function (button) {
+        button.addEventListener("click", function () { setEra(button.getAttribute("data-era")); });
+      });
+
+      window.addEventListener("storage", function (event) {
+        if (event.key === ERA_STORAGE_KEY && event.newValue) {
+          setEra(event.newValue, false);
+          return;
+        }
+        if (event.key === STORAGE_KEY && event.newValue) {
+          try {
+            var updated = JSON.parse(event.newValue);
+            if (updated && Array.isArray(updated.tables) && Array.isArray(updated.leaderboard)) {
+              if (!updated.interviewRecord || typeof updated.interviewRecord.wins !== "number" || typeof updated.interviewRecord.losses !== "number") {
+                updated.interviewRecord = { wins: 0, losses: 0, hired: false };
+              }
+              state = updated;
+              games = state.tables;
+              render();
+            }
+          } catch (error) {
+            console.error("Could not sync casino night state:", error);
+          }
+        }
+      });
+
+      var savedEra = "now";
+      try {
+        var storedEra = localStorage.getItem(ERA_STORAGE_KEY);
+        if (storedEra === "1999" || storedEra === "2010" || storedEra === "2077" || storedEra === "now") savedEra = storedEra;
+      } catch (error) {
+        console.error("Could not load the selected era:", error);
+      }
+      setEra(savedEra, false);
+      render();
+      feedbackAverageMood = renderFeedback();
+      setMood(feedbackAverageMood);
+      resetIdleTimer();
+      initializeSecurity();
+    }());
+  </script>
+</body>
+</html>
