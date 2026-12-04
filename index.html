@@ -339,6 +339,19 @@
     .rules-list li { margin: 10px 0; }
     .rules-list b { color: var(--gold); font-weight: 600; }
     .modal-note { border-top: 1px solid var(--line); margin-top: 18px !important; padding-top: 14px; }
+    .game-modal { width: min(100%, 560px); max-height: min(90vh, 760px); overflow-y: auto; }
+    .game-summary { display: flex; justify-content: space-between; gap: 12px; margin: 14px 0; color: var(--muted); font-size: 11px; }
+    .game-summary strong { color: var(--gold); }
+    .game-status { min-height: 42px; margin: 12px 0; padding: 11px 13px; border: 1px solid var(--line); border-radius: 5px; background: rgba(0,0,0,.18); color: var(--cream); }
+    .game-table { min-height: 20px; margin: 12px 0; }
+    .game-hand { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
+    .game-hand-label { flex-basis: 100%; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .1em; }
+    .playing-card { display: grid; place-items: center; width: 44px; height: 60px; border: 1px solid rgba(255,255,255,.25); border-radius: 5px; background: linear-gradient(145deg,#fff,#e9e5e3); color: #171522; font: 600 18px Georgia,serif; box-shadow: 0 3px 8px rgba(0,0,0,.22); }
+    .playing-card.red { color: #cf365c; }
+    .playing-card.hidden-card { background: repeating-linear-gradient(45deg,#282846 0 5px,#3e3560 5px 10px); color: #f4c978; }
+    .game-controls { display: grid; grid-template-columns: repeat(auto-fit,minmax(110px,1fr)); gap: 9px; margin-top: 14px; }
+    .game-controls .button { min-height: 42px; padding: 9px 11px; }
+    .game-controls .button:hover { border-color: var(--gold); color: var(--gold); }
     .toast {
       position: fixed; z-index: 8; bottom: 24px; left: 50%; transform: translate(-50%, 20px);
       opacity: 0; pointer-events: none; background: #26372d; border: 1px solid rgba(159,209,168,.32);
@@ -982,6 +995,18 @@
       <p class="modal-note">Every player starts with 1,000 free chips. Chips are for the event only: they have no monetary value and are never bought or redeemed.</p>
     </div>
   </div>
+  <div class="modal-backdrop" id="gameModal" role="dialog" aria-modal="true" aria-labelledby="gameTitle">
+    <div class="modal game-modal">
+      <button class="modal-close" data-close aria-label="Close">×</button>
+      <div class="eyebrow" id="gameEyebrow">Obsidian Casino · Play chips only</div>
+      <h2 id="gameTitle">Casino table</h2>
+      <p id="gameIntro"></p>
+      <div class="game-summary"><span id="gameWager"></span><span>Balance: <strong id="gameBalance"></strong></span></div>
+      <div class="game-status" id="gameStatus" role="status" aria-live="polite"></div>
+      <div class="game-table" id="gameTable"></div>
+      <div class="game-controls" id="gameControls"></div>
+    </div>
+  </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="takeover-backdrop" id="takeoverOverlay" hidden>
     <section class="takeover-card" role="dialog" aria-modal="true" aria-labelledby="takeoverTitle">
@@ -1158,7 +1183,7 @@
           var full = game.players >= game.capacity;
           var isHere = state.joinedTable === game.id;
           var blockedByOtherSeat = state.joinedTable && !isHere;
-          var actionText = isHere ? "Leave table" : full ? "Table full" : blockedByOtherSeat ? "Already seated" : "Take a seat";
+          var actionText = isHere ? "Play " + game.name : full ? "Table full" : blockedByOtherSeat ? "Already seated" : "Take a seat";
           return '<article class="table-card">' +
             '<div class="card-top"><div class="game-icon" aria-hidden="true">' + game.icon + '</div>' +
             '<div class="availability"><strong class="' + (full ? "status-full" : "status-open") + '">' + (full ? "Table full" : "Seats open") + '</strong>' +
@@ -1166,10 +1191,19 @@
             '<h3>' + escapeHtml(game.name) + '</h3><p>' + escapeHtml(game.description) + '</p>' +
             '<div class="table-meta"><span>Min. ' + game.minimum + ' chips</span><span>' + game.capacity + ' seats</span></div>' +
             '<button class="button small card-action ' + (isHere ? "primary" : "") + '" data-table="' + game.id + '"' +
-            ((full && !isHere) || blockedByOtherSeat ? " disabled" : "") + '>' + actionText + '</button></article>';
+            ((full && !isHere) || blockedByOtherSeat ? " disabled" : "") + '>' + actionText + '</button>' +
+            (isHere ? '<button class="button small card-action leave-action" data-leave-table="' + game.id + '">Leave table</button>' : "") +
+            '</article>';
         }).join("");
         container.querySelectorAll("[data-table]").forEach(function (button) {
-          button.addEventListener("click", function () { toggleSeat(button.getAttribute("data-table")); });
+          button.addEventListener("click", function () {
+            var tableId = button.getAttribute("data-table");
+            if (state.joinedTable === tableId) openGame(tableId);
+            else toggleSeat(tableId);
+          });
+        });
+        container.querySelectorAll("[data-leave-table]").forEach(function (button) {
+          button.addEventListener("click", function () { toggleSeat(button.getAttribute("data-leave-table")); });
         });
       }
 
@@ -1371,8 +1405,13 @@
           return;
         }
         if (state.joinedTable === tableId) {
+          if (activeCasinoGame && activeCasinoGame.id === tableId && activeCasinoGame.phase !== "ready") {
+            showToast("Finish your current round before leaving the table.");
+            return;
+          }
           game.players = Math.max(0, game.players - 1);
           state.joinedTable = null;
+          activeCasinoGame = null;
           showToast("You've left " + game.name + ".");
         } else if (state.joinedTable) {
           showToast("Leave your current table before joining another.");
@@ -1387,6 +1426,354 @@
         }
         saveState();
         render();
+      }
+
+      var activeCasinoGame = null;
+      function openGame(tableId) {
+        var game = games.find(function (item) { return item.id === tableId; });
+        if (!game) return;
+        if (!state.player) {
+          openModal("signupModal");
+          showToast("Sign up first to play.");
+          return;
+        }
+        if (state.joinedTable !== tableId) {
+          showToast("Take a seat at " + game.name + " before playing.");
+          return;
+        }
+        if (!activeCasinoGame || activeCasinoGame.id !== tableId) {
+          activeCasinoGame = { id: tableId, wager: game.minimum, phase: "ready", rounds: 0 };
+        }
+        document.getElementById("gameTitle").textContent = game.name;
+        document.getElementById("gameIntro").textContent = {
+          blackjack: "Hit or stand. Beat the dealer without going over 21.",
+          poker: "Quick Hold'em: make the best five-card hand from your two cards and the shared board.",
+          roulette: "Pick a color. Red or black pays 1:1; green zero pays 35:1.",
+          craps: "Roll 7 or 11 to win. Avoid 2, 3, or 12; otherwise make your point before a 7."
+        }[game.id];
+        document.getElementById("gameWager").textContent = "Minimum wager: " + game.minimum + " play chips";
+        document.getElementById("gameStatus").textContent = activeCasinoGame.status ||
+          "Ready when you are. Chips are for fun only and have no cash value.";
+        document.getElementById("gameTable").innerHTML = activeCasinoGame.tableMarkup || "";
+        updateGameBalance();
+        renderGameControls();
+        openModal("gameModal");
+      }
+
+      function updateGameBalance() {
+        document.getElementById("gameBalance").textContent = state.player ?
+          Number(state.player.chips).toLocaleString() + " chips" : "—";
+      }
+
+      function renderGameControls() {
+        var controls = document.getElementById("gameControls");
+        if (!activeCasinoGame) {
+          controls.innerHTML = "";
+          return;
+        }
+        var game = activeCasinoGame;
+        if (game.id === "roulette") {
+          controls.innerHTML = '<button class="button small" data-game-action="bet-red">Bet Red</button>' +
+            '<button class="button small" data-game-action="bet-black">Bet Black</button>' +
+            '<button class="button small" data-game-action="bet-green">Bet Green · 0</button>';
+        } else if (game.phase === "blackjack") {
+          controls.innerHTML = '<button class="button small" data-game-action="hit">Hit</button>' +
+            '<button class="button small" data-game-action="stand">Stand</button>';
+        } else if (game.phase === "craps-point") {
+          controls.innerHTML = '<button class="button small" data-game-action="roll">Roll again</button>';
+        } else {
+          var startLabel = game.id === "blackjack" ? "Deal cards" :
+            game.id === "poker" ? "Deal Hold'em" : game.rounds ? "Roll again" : "Roll dice";
+          controls.innerHTML = '<button class="button small" data-game-action="start">' + startLabel + '</button>';
+        }
+      }
+
+      function changePlayerChips(amount) {
+        if (!state.player) return;
+        state.player.chips += amount;
+        var leaderboardPlayer = state.leaderboard.find(function (person) {
+          return person.email.toLowerCase() === state.player.email.toLowerCase();
+        });
+        if (leaderboardPlayer) leaderboardPlayer.chips = state.player.chips;
+        saveState();
+        render();
+        updateGameBalance();
+      }
+
+      function canPlaceGameWager() {
+        if (state.player.chips < activeCasinoGame.wager) {
+          activeCasinoGame.status =
+            "You need at least " + activeCasinoGame.wager + " chips for this table. No top-ups or real money.";
+          document.getElementById("gameStatus").textContent = activeCasinoGame.status;
+          return false;
+        }
+        changePlayerChips(-activeCasinoGame.wager);
+        activeCasinoGame.status = activeCasinoGame.wager + " play chips are on the table.";
+        document.getElementById("gameStatus").textContent = activeCasinoGame.status;
+        return true;
+      }
+
+      function finishCasinoRound(returnAmount, message, tableMarkup) {
+        activeCasinoGame.phase = "ready";
+        activeCasinoGame.rounds += 1;
+        activeCasinoGame.status = message;
+        activeCasinoGame.tableMarkup = tableMarkup || "";
+        if (returnAmount > 0) changePlayerChips(returnAmount);
+        document.getElementById("gameStatus").textContent = message;
+        document.getElementById("gameTable").innerHTML = activeCasinoGame.tableMarkup;
+        renderGameControls();
+      }
+
+      var cardSuits = ["♠", "♥", "♦", "♣"];
+      function shuffledDeck() {
+        var deck = [];
+        for (var value = 2; value <= 14; value += 1) {
+          var rank = value === 14 ? "A" : value === 13 ? "K" : value === 12 ? "Q" :
+            value === 11 ? "J" : value === 10 ? "10" : String(value);
+          cardSuits.forEach(function (suit) { deck.push({ value: value, rank: rank, suit: suit }); });
+        }
+        for (var index = deck.length - 1; index > 0; index -= 1) {
+          var swapIndex = Math.floor(Math.random() * (index + 1));
+          var card = deck[index];
+          deck[index] = deck[swapIndex];
+          deck[swapIndex] = card;
+        }
+        return deck;
+      }
+
+      function drawCard(deck) {
+        return deck.pop();
+      }
+
+      function cardMarkup(card, hidden) {
+        if (hidden) return '<span class="playing-card hidden-card" aria-label="Hidden card">✦</span>';
+        var red = card.suit === "♥" || card.suit === "♦";
+        return '<span class="playing-card' + (red ? " red" : "") + '">' +
+          card.rank + card.suit + '</span>';
+      }
+
+      function handTotal(hand) {
+        var total = 0;
+        var aces = 0;
+        hand.forEach(function (card) {
+          if (card.value === 14) {
+            total += 11;
+            aces += 1;
+          } else total += Math.min(card.value, 10);
+        });
+        while (total > 21 && aces > 0) {
+          total -= 10;
+          aces -= 1;
+        }
+        return total;
+      }
+
+      function renderBlackjackTable(showDealer) {
+        var game = activeCasinoGame;
+        var dealerTotal = showDealer ? " · " + handTotal(game.dealerHand) : "";
+        var dealerCards = game.dealerHand.map(function (card, index) {
+          return cardMarkup(card, !showDealer && index === 1);
+        }).join("");
+        return '<div class="game-hand"><span class="game-hand-label">Dealer' + dealerTotal + '</span>' +
+          dealerCards + '</div><div class="game-hand"><span class="game-hand-label">Your hand · ' +
+          handTotal(game.playerHand) + '</span>' + game.playerHand.map(function (card) {
+            return cardMarkup(card, false);
+          }).join("") + '</div>';
+      }
+
+      function startBlackjack() {
+        if (!canPlaceGameWager()) return;
+        var game = activeCasinoGame;
+        game.deck = shuffledDeck();
+        game.playerHand = [drawCard(game.deck), drawCard(game.deck)];
+        game.dealerHand = [drawCard(game.deck), drawCard(game.deck)];
+        game.phase = "blackjack";
+        game.status = "Your turn. Hit to draw, or stand to let the dealer play.";
+        game.tableMarkup = renderBlackjackTable(false);
+        document.getElementById("gameTable").innerHTML = game.tableMarkup;
+        document.getElementById("gameStatus").textContent = game.status;
+        if (handTotal(game.playerHand) === 21) standBlackjack();
+        else renderGameControls();
+      }
+
+      function standBlackjack() {
+        var game = activeCasinoGame;
+        if (!game || game.phase !== "blackjack") return;
+        while (handTotal(game.dealerHand) < 17) game.dealerHand.push(drawCard(game.deck));
+        var playerTotal = handTotal(game.playerHand);
+        var dealerTotal = handTotal(game.dealerHand);
+        var returnAmount = playerTotal > 21 ? 0 :
+          dealerTotal > 21 || playerTotal > dealerTotal ? game.wager * 2 :
+          playerTotal === dealerTotal ? game.wager : 0;
+        var result = playerTotal > 21 ? "Bust — the dealer wins this hand." :
+          dealerTotal > 21 ? "Dealer busts — you win!" :
+          playerTotal > dealerTotal ? "You beat the dealer — nice hand!" :
+          playerTotal === dealerTotal ? "Push — your wager is returned." : "Dealer wins this hand.";
+        finishCasinoRound(returnAmount, result,
+          renderBlackjackTable(true));
+      }
+
+      function playRoulette(color) {
+        if (!canPlaceGameWager()) return;
+        var redNumbers = [1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36];
+        var number = Math.floor(Math.random() * 37);
+        var landedColor = number === 0 ? "green" : redNumbers.indexOf(number) !== -1 ? "red" : "black";
+        var won = color === landedColor;
+        var payout = !won ? 0 : color === "green" ? activeCasinoGame.wager * 36 : activeCasinoGame.wager * 2;
+        var message = "The wheel landed on " + number + " " + landedColor + ". " +
+          (won ? "Your " + color + " bet wins " + (payout - activeCasinoGame.wager) + " chips!" :
+            "That bet missed. Better luck next spin.");
+        finishCasinoRound(payout, message,
+          '<div class="game-hand"><span class="game-hand-label">Roulette result</span><strong>' +
+          number + " · " + landedColor.toUpperCase() + '</strong></div>');
+      }
+
+      function rollDice() {
+        return [1 + Math.floor(Math.random() * 6), 1 + Math.floor(Math.random() * 6)];
+      }
+
+      function diceMarkup(dice, label) {
+        return '<div class="game-hand"><span class="game-hand-label">' + label + '</span>' +
+          '<span class="playing-card">' + dice[0] + '</span><span class="playing-card">' + dice[1] +
+          '</span><strong>Total: ' + (dice[0] + dice[1]) + '</strong></div>';
+      }
+
+      function playCrapsRoll(isComeOut) {
+        var game = activeCasinoGame;
+        var dice = rollDice();
+        var total = dice[0] + dice[1];
+        var markup = diceMarkup(dice, isComeOut ? "Come-out roll" : "Point roll");
+        if (isComeOut) {
+          if (total === 7 || total === 11) {
+            finishCasinoRound(game.wager * 2, total + " wins on the come-out roll!", markup);
+          } else if (total === 2 || total === 3 || total === 12) {
+            finishCasinoRound(0, total + " craps out. The house takes this round.", markup);
+          } else {
+            game.point = total;
+            game.phase = "craps-point";
+            game.tableMarkup = markup + '<div class="game-status">Your point is ' + total + '. Roll it again before a 7.</div>';
+            game.status = "Point is " + total + ". Keep rolling until you make it or hit a 7.";
+            document.getElementById("gameTable").innerHTML = game.tableMarkup;
+            document.getElementById("gameStatus").textContent = game.status;
+            renderGameControls();
+          }
+          return;
+        }
+        if (total === game.point) finishCasinoRound(game.wager * 2, "You made your point of " + game.point + " — winner!", markup);
+        else if (total === 7) finishCasinoRound(0, "Seven-out. The house takes this round.", markup);
+        else {
+          game.tableMarkup = markup + '<div class="game-status">Point is ' + game.point + '. Keep rolling.</div>';
+          game.status = "Rolled " + total + ". Point is still " + game.point + ".";
+          document.getElementById("gameTable").innerHTML = game.tableMarkup;
+          document.getElementById("gameStatus").textContent = game.status;
+        }
+      }
+
+      function evaluateFiveCardHand(hand) {
+        var counts = {};
+        var values = hand.map(function (card) { return card.value; }).sort(function (a, b) { return b - a; });
+        hand.forEach(function (card) { counts[card.value] = (counts[card.value] || 0) + 1; });
+        var groups = Object.keys(counts).map(function (value) {
+          return { value: Number(value), count: counts[value] };
+        }).sort(function (a, b) { return b.count - a.count || b.value - a.value; });
+        var flush = hand.every(function (card) { return card.suit === hand[0].suit; });
+        var distinct = Object.keys(counts).map(Number).sort(function (a, b) { return b - a; });
+        if (distinct[0] === 14) distinct.push(1);
+        var straightHigh = 0;
+        for (var i = 0; i <= distinct.length - 5; i += 1) {
+          if (distinct[i] - distinct[i + 4] === 4) {
+            straightHigh = distinct[i];
+            break;
+          }
+        }
+        if (flush && straightHigh) return [8, straightHigh];
+        if (groups[0].count === 4) return [7, groups[0].value, groups[1].value];
+        if (groups[0].count === 3 && groups[1].count === 2) return [6, groups[0].value, groups[1].value];
+        if (flush) return [5].concat(values);
+        if (straightHigh) return [4, straightHigh];
+        if (groups[0].count === 3) return [3, groups[0].value].concat(groups.slice(1).map(function (group) { return group.value; }));
+        if (groups[0].count === 2 && groups[1].count === 2) {
+          return [2, Math.max(groups[0].value, groups[1].value), Math.min(groups[0].value, groups[1].value), groups[2].value];
+        }
+        if (groups[0].count === 2) return [1, groups[0].value].concat(groups.slice(1).map(function (group) { return group.value; }));
+        return [0].concat(values);
+      }
+
+      function bestHoldemHand(cards) {
+        var best = null;
+        for (var a = 0; a < cards.length - 4; a += 1) {
+          for (var b = a + 1; b < cards.length - 3; b += 1) {
+            for (var c = b + 1; c < cards.length - 2; c += 1) {
+              for (var d = c + 1; d < cards.length - 1; d += 1) {
+                for (var e = d + 1; e < cards.length; e += 1) {
+                  var rank = evaluateFiveCardHand([cards[a], cards[b], cards[c], cards[d], cards[e]]);
+                  if (!best || compareHandRanks(rank, best) > 0) best = rank;
+                }
+              }
+            }
+          }
+        }
+        return best;
+      }
+
+      function compareHandRanks(first, second) {
+        for (var i = 0; i < Math.max(first.length, second.length); i += 1) {
+          var difference = (first[i] || 0) - (second[i] || 0);
+          if (difference) return difference;
+        }
+        return 0;
+      }
+
+      function handRankName(rank) {
+        return ["High card", "One pair", "Two pair", "Three of a kind", "Straight",
+          "Flush", "Full house", "Four of a kind", "Straight flush"][rank[0]];
+      }
+
+      function playHoldem() {
+        if (!canPlaceGameWager()) return;
+        var deck = shuffledDeck();
+        var playerCards = [drawCard(deck), drawCard(deck)];
+        var houseCards = [drawCard(deck), drawCard(deck)];
+        var board = [drawCard(deck), drawCard(deck), drawCard(deck), drawCard(deck), drawCard(deck)];
+        var playerRank = bestHoldemHand(playerCards.concat(board));
+        var houseRank = bestHoldemHand(houseCards.concat(board));
+        var comparison = compareHandRanks(playerRank, houseRank);
+        var payout = comparison > 0 ? activeCasinoGame.wager * 2 : comparison === 0 ? activeCasinoGame.wager : 0;
+        var message = comparison > 0 ? "Your " + handRankName(playerRank) + " beats the house's " + handRankName(houseRank) + "!" :
+          comparison === 0 ? "Both hands tie with " + handRankName(playerRank) + ". Your wager is returned." :
+          "The house's " + handRankName(houseRank) + " beats your " + handRankName(playerRank) + ".";
+        var markup = '<div class="game-hand"><span class="game-hand-label">Your hole cards</span>' +
+          playerCards.map(function (card) { return cardMarkup(card, false); }).join("") +
+          '</div><div class="game-hand"><span class="game-hand-label">Shared board</span>' +
+          board.map(function (card) { return cardMarkup(card, false); }).join("") +
+          '</div><div class="game-hand"><span class="game-hand-label">House hole cards</span>' +
+          houseCards.map(function (card) { return cardMarkup(card, false); }).join("") + '</div>';
+        finishCasinoRound(payout, message, markup);
+      }
+
+      function handleGameAction(action) {
+        if (!activeCasinoGame) return;
+        var game = activeCasinoGame;
+        if (action === "bet-red" || action === "bet-black" || action === "bet-green") {
+          playRoulette(action.slice(4));
+        } else if (action === "hit" && game.id === "blackjack" && game.phase === "blackjack") {
+          game.playerHand.push(drawCard(game.deck));
+          game.tableMarkup = renderBlackjackTable(false);
+          document.getElementById("gameTable").innerHTML = game.tableMarkup;
+          if (handTotal(game.playerHand) > 21) finishCasinoRound(0, "Bust — the dealer wins this hand.", renderBlackjackTable(true));
+          else if (handTotal(game.playerHand) === 21) standBlackjack();
+        } else if (action === "stand" && game.id === "blackjack") {
+          standBlackjack();
+        } else if (action === "roll" && game.id === "craps" && game.phase === "craps-point") {
+          playCrapsRoll(false);
+        } else if (action === "start" && game.phase === "ready") {
+          if (game.id === "blackjack") startBlackjack();
+          else if (game.id === "craps" && canPlaceGameWager()) {
+            game.phase = "craps-point";
+            game.point = null;
+            playCrapsRoll(true);
+          } else if (game.id === "poker") playHoldem();
+        }
       }
 
       function openModal(id) {
@@ -1870,6 +2257,10 @@
         if (!state.player) openModal("signupModal");
       });
       document.getElementById("rulesButton").addEventListener("click", function () { openModal("rulesModal"); });
+      document.getElementById("gameControls").addEventListener("click", function (event) {
+        var button = event.target.closest("[data-game-action]");
+        if (button) handleGameAction(button.getAttribute("data-game-action"));
+      });
       document.querySelectorAll("[data-close]").forEach(function (button) {
         button.addEventListener("click", function () { closeModal(button.closest(".modal-backdrop")); });
       });
